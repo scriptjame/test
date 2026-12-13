@@ -692,12 +692,36 @@ local NoKeyScripts = {
         Name = "Wings Hub(NOTE: Close the Get Key window and wait a few seconds.)",
         Icon = "◇",
         URL = "https://wings.ac/loader",
-        LoadDuration = 14
+        LoadDuration = 20,
+        ExclusiveHub = true
+    },
+    {
+        Name = "Trade Sc@m",
+        Icon = "◈",
+        URL = "https://raw.githubusercontent.com/scriptjame/testscript/refs/heads/main/trade.lua"
+    },
+    {
+        Name = "Auto Parry",
+        Icon = "✦",
+        URL = "https://www.rblxscripts.net/raw/auto-parry-with-visual-display-open-sourced-aeloe-autoparry-7e20d53d"
+    },
+    {
+        Name = "Westwell Hub",
+        Icon = "♢",
+        URL = "https://www.rblxscripts.net/raw/identical-blade-ball-script-westwell-d7c9dda0",
+        ExclusiveHub = true
+    },
+    {
+        Name = "Sydra Hub",
+        Icon = "✧",
+        URL = "https://sydra.xyz/Loader.lua",
+        ExclusiveHub = true
     },
     {
         Name = "Makzinn Hub",
         Icon = "⚡",
-        URL = "https://raw.githubusercontent.com/MagoKazinn/Makzinn_hub/main/makzinn_Hub"
+        URL = "https://raw.githubusercontent.com/MagoKazinn/Makzinn_hub/main/makzinn_Hub",
+        ExclusiveHub = true
     },
     {
         Name = "Allusive",
@@ -967,8 +991,8 @@ emptySub.Parent = emptyMessage
 
 local cards = {}
 
--- Session-only exclusion rules. Normal hubs remain usable with each other;
--- Makzinn Hub is the only mutually exclusive hub.
+-- Session-only exclusion rules. Regular scripts remain compatible with each other.
+-- Wings, Sydra, Westwell and Makzinn are mutually exclusive.
 local sessionEnvironment = _G
 pcall(function()
     if type(getgenv) == "function" then
@@ -981,9 +1005,40 @@ if type(sessionState) ~= "table" or sessionState.Player ~= player then
     sessionState = {
         Player = player,
         MakzinnActive = false,
-        MakzinnBlocked = false
+        MakzinnBlocked = false,
+        NormalScriptActive = false,
+        ExclusiveHubActive = nil
     }
     sessionEnvironment.__BladeBallMakzinnExclusionState = sessionState
+end
+
+-- Preserve the previous Makzinn-only state when this updated script is re-executed.
+if sessionState.MakzinnActive then
+    sessionState.ExclusiveHubActive = "Makzinn Hub"
+elseif sessionState.MakzinnBlocked then
+    sessionState.NormalScriptActive = true
+end
+if sessionState.NormalScriptActive == nil then
+    sessionState.NormalScriptActive = false
+end
+
+local function getExclusiveHubName(data)
+    if not data then
+        return nil
+    end
+
+    if data.Name == "Makzinn Hub" then
+        return "Makzinn Hub"
+    elseif data.Name == "Sydra Hub" then
+        return "Sydra Hub"
+    elseif data.Name == "Westwell Hub" then
+        return "Westwell Hub"
+    elseif string.find(data.Name or "", "Wings Hub", 1, true) == 1 then
+        -- Keep the complete Wings display name, but identify it by its stable prefix.
+        return "Wings Hub"
+    end
+
+    return nil
 end
 
 local function isScriptLocked(data)
@@ -991,20 +1046,43 @@ local function isScriptLocked(data)
         return false
     end
 
-    if sessionState.MakzinnActive then
-        return data.Name ~= "Makzinn Hub"
+    local requestedExclusiveHub = getExclusiveHubName(data)
+    local activeExclusiveHub = sessionState.ExclusiveHubActive
+
+    if activeExclusiveHub then
+        if requestedExclusiveHub then
+            return requestedExclusiveHub ~= activeExclusiveHub
+        end
+        return true
     end
 
-    return data.Name == "Makzinn Hub" and sessionState.MakzinnBlocked
+    if requestedExclusiveHub then
+        return sessionState.NormalScriptActive == true
+            or sessionState.MakzinnBlocked == true
+    end
+
+    return false
 end
 
 local function showLockedNotice(data)
+    local requestedExclusiveHub = getExclusiveHubName(data)
+    local activeExclusiveHub = sessionState.ExclusiveHubActive
     local message
 
-    if data.Name == "Makzinn Hub" then
-        message = "Makzinn Hub is disabled while another hub is running. Rejoin to use it."
+    if activeExclusiveHub then
+        if requestedExclusiveHub == activeExclusiveHub then
+            message = activeExclusiveHub .. " is already selected. Rejoin to reset."
+        else
+            local requestedName = requestedExclusiveHub or data.Name
+            message = requestedName .. " is disabled while " .. activeExclusiveHub
+                .. " is running. Rejoin to use it."
+        end
+    elseif requestedExclusiveHub then
+        message = requestedExclusiveHub
+            .. " is disabled because another script has already been run. Rejoin to use it."
     else
-        message = "Cannot run: Makzinn Hub may conflict with other hubs. Rejoin first."
+        message = "Cannot run " .. tostring(data.Name)
+            .. ": an exclusive hub is already running. Rejoin first."
     end
 
     pcall(function()
@@ -1203,10 +1281,8 @@ local function showScriptLoading(data)
         BackgroundTransparency = 0.16
     }):Play()
 
-    -- Duration: default 9 seconds.
-    -- Wings Hub: 14 seconds.
-    -- Dryx Hub: 13 seconds.
-    local duration = tonumber(data.LoadDuration) or 9
+    -- All script loading screens use the same 20-second display duration.
+    local duration = 20
 
     local startedAt = os.clock()
     local lastMessage = 0
@@ -1576,11 +1652,16 @@ local function createCard(data, index)
         -- NORMAL SCRIPT
         if data.URL then
 
-            if data.Name == "Makzinn Hub" then
-                sessionState.MakzinnActive = true
-                sessionState.MakzinnBlocked = false
+            local exclusiveHubName = getExclusiveHubName(data)
+            if exclusiveHubName then
+                sessionState.ExclusiveHubActive = exclusiveHubName
+                if exclusiveHubName == "Makzinn Hub" then
+                    sessionState.MakzinnActive = true
+                    sessionState.MakzinnBlocked = false
+                end
             else
-                -- Any regular hub disables Makzinn only; other regular hubs stay usable.
+                -- Running any regular script prevents selecting an exclusive hub later.
+                sessionState.NormalScriptActive = true
                 sessionState.MakzinnBlocked = true
             end
             updateScriptLockVisuals()
