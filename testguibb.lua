@@ -1272,6 +1272,112 @@ local function showScriptLoading(data)
     stateLabel.TextXAlignment = Enum.TextXAlignment.Right
     stateLabel.Parent = panel
 
+    -- Interactive TAP bubbles appear on every script loading screen.
+    -- They stay in the upper/lower screen bands so the loading panel remains clear.
+    local loadingBubblesActive = true
+    local loadingBubbles = {}
+    local MAX_LOADING_BUBBLES = 5
+
+    local function spawnLoadingBubble()
+        if not loadingBubblesActive or not loadingGui.Parent then
+            return
+        end
+
+        local bubbleSize = math.random(38, 52)
+        local bubble = Instance.new("TextButton")
+        bubble.Name = "LoadingTapBubble"
+        bubble.AnchorPoint = Vector2.new(0.5, 0.5)
+        bubble.Position = UDim2.fromScale(
+            math.random(9, 91) / 100,
+            math.random(9, 23) / 100
+        )
+        if math.random(1, 2) == 1 then
+            bubble.Position = UDim2.fromScale(
+                math.random(9, 91) / 100,
+                math.random(77, 91) / 100
+            )
+        end
+        bubble.Size = UDim2.fromOffset(bubbleSize, bubbleSize)
+        bubble.BackgroundColor3 = themeColor
+        bubble.BackgroundTransparency = 0.48
+        bubble.BorderSizePixel = 0
+        bubble.AutoButtonColor = false
+        bubble.Text = "TAP"
+        bubble.TextColor3 = Color3.fromRGB(255, 255, 255)
+        bubble.TextSize = 9
+        bubble.Font = Enum.Font.GothamBlack
+        bubble.TextStrokeColor3 = Color3.fromRGB(20, 28, 42)
+        bubble.TextStrokeTransparency = 0.35
+        bubble.ZIndex = 2
+        bubble.Parent = overlay
+
+        local bubbleCorner = Instance.new("UICorner")
+        bubbleCorner.CornerRadius = UDim.new(1, 0)
+        bubbleCorner.Parent = bubble
+
+        local bubbleStroke = Instance.new("UIStroke")
+        bubbleStroke.Color = themeColor:Lerp(Color3.new(1, 1, 1), 0.45)
+        bubbleStroke.Thickness = 2
+        bubbleStroke.Transparency = 0.12
+        bubbleStroke.Parent = bubble
+
+        loadingBubbles[bubble] = true
+        local popped = false
+        bubble.Activated:Connect(function()
+            if popped or not loadingBubblesActive or not bubble.Parent then
+                return
+            end
+            popped = true
+            bubble.Active = false
+            local popTween = Tween(bubble, 0.14, {
+                Size = UDim2.fromOffset(bubbleSize * 1.45, bubbleSize * 1.45),
+                BackgroundTransparency = 1,
+                TextTransparency = 1
+            })
+            popTween:Play()
+            Tween(bubbleStroke, 0.14, {Transparency = 1}):Play()
+            task.delay(0.16, function()
+                loadingBubbles[bubble] = nil
+                if bubble and bubble.Parent then
+                    bubble:Destroy()
+                end
+            end)
+        end)
+
+        task.delay(math.random(30, 48) / 10, function()
+            loadingBubbles[bubble] = nil
+            if bubble and bubble.Parent then
+                Tween(bubble, 0.25, {
+                    BackgroundTransparency = 1,
+                    TextTransparency = 1
+                }):Play()
+                Tween(bubbleStroke, 0.25, {Transparency = 1}):Play()
+                task.delay(0.27, function()
+                    if bubble and bubble.Parent then
+                        bubble:Destroy()
+                    end
+                end)
+            end
+        end)
+    end
+
+    task.spawn(function()
+        while loadingBubblesActive and loadingGui.Parent do
+            local bubbleCount = 0
+            for bubble in pairs(loadingBubbles) do
+                if bubble and bubble.Parent then
+                    bubbleCount += 1
+                else
+                    loadingBubbles[bubble] = nil
+                end
+            end
+            if bubbleCount < MAX_LOADING_BUBBLES then
+                spawnLoadingBubble()
+            end
+            task.wait(0.85)
+        end
+    end)
+
     -- Fade in
     Tween(overlay, 0.25, {
         BackgroundTransparency = 0.28
@@ -1350,6 +1456,13 @@ local function showScriptLoading(data)
     }):Play()
 
     task.wait(0.22)
+    loadingBubblesActive = false
+    for bubble in pairs(loadingBubbles) do
+        if bubble and bubble.Parent then
+            bubble:Destroy()
+        end
+        loadingBubbles[bubble] = nil
+    end
     loadingGui:Destroy()
 end
 
