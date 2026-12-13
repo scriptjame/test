@@ -50,6 +50,189 @@ pcall(function()
 end)
 
 --==================================================
+-- WELCOME SCREEN
+-- Runs after the main script and before the script menu.
+--==================================================
+
+local welcomeGui = Instance.new("ScreenGui")
+welcomeGui.Name = "BladeBallWelcome"
+welcomeGui.IgnoreGuiInset = true
+welcomeGui.ResetOnSpawn = false
+welcomeGui.DisplayOrder = 200
+welcomeGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+welcomeGui.Parent = playerGui
+
+local welcomeOverlay = Instance.new("Frame")
+welcomeOverlay.Size = UDim2.fromScale(1, 1)
+welcomeOverlay.BackgroundColor3 = Color3.fromRGB(4, 7, 13)
+welcomeOverlay.BackgroundTransparency = 1
+welcomeOverlay.BorderSizePixel = 0
+welcomeOverlay.Parent = welcomeGui
+
+local welcomePanel = Instance.new("Frame")
+welcomePanel.Name = "WelcomePanel"
+welcomePanel.AnchorPoint = Vector2.new(0.5, 0.5)
+welcomePanel.Position = UDim2.fromScale(0.5, 0.5)
+welcomePanel.Size = UDim2.new(0, 410, 0, 205)
+welcomePanel.BackgroundColor3 = Color3.fromRGB(24, 29, 40)
+welcomePanel.BackgroundTransparency = 1
+welcomePanel.BorderSizePixel = 0
+welcomePanel.ClipsDescendants = true
+welcomePanel.Parent = welcomeOverlay
+
+local welcomeCorner = Instance.new("UICorner")
+welcomeCorner.CornerRadius = UDim.new(0, 20)
+welcomeCorner.Parent = welcomePanel
+
+local welcomeStroke = Instance.new("UIStroke")
+welcomeStroke.Color = Color3.fromRGB(110, 165, 255)
+welcomeStroke.Transparency = 0.55
+welcomeStroke.Thickness = 1
+welcomeStroke.Parent = welcomePanel
+
+local welcomeGradient = Instance.new("UIGradient")
+welcomeGradient.Rotation = 35
+welcomeGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(39, 49, 67)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(17, 21, 31))
+})
+welcomeGradient.Parent = welcomePanel
+
+local welcomeAccent = Instance.new("Frame")
+welcomeAccent.Size = UDim2.new(0.3, 0, 0, 3)
+welcomeAccent.Position = UDim2.new(0.35, 0, 0, 0)
+welcomeAccent.BackgroundColor3 = Color3.fromRGB(110, 165, 255)
+welcomeAccent.BorderSizePixel = 0
+welcomeAccent.Parent = welcomePanel
+
+local welcomeTitle = Instance.new("TextLabel")
+welcomeTitle.BackgroundTransparency = 1
+welcomeTitle.Position = UDim2.new(0, 20, 0, 42)
+welcomeTitle.Size = UDim2.new(1, -40, 0, 34)
+welcomeTitle.Font = Enum.Font.GothamBold
+welcomeTitle.Text = "Welcome Script Hub Keyless"
+welcomeTitle.TextSize = 20
+welcomeTitle.TextColor3 = Color3.fromRGB(245, 247, 252)
+welcomeTitle.TextXAlignment = Enum.TextXAlignment.Center
+welcomeTitle.Parent = welcomePanel
+
+local welcomeSubtitle = Instance.new("TextLabel")
+welcomeSubtitle.BackgroundTransparency = 1
+welcomeSubtitle.Position = UDim2.new(0, 20, 0, 82)
+welcomeSubtitle.Size = UDim2.new(1, -40, 0, 20)
+welcomeSubtitle.Font = Enum.Font.Gotham
+welcomeSubtitle.Text = "Preparing your script hub..."
+welcomeSubtitle.TextSize = 11
+welcomeSubtitle.TextColor3 = Color3.fromRGB(165, 176, 195)
+welcomeSubtitle.TextXAlignment = Enum.TextXAlignment.Center
+welcomeSubtitle.Parent = welcomePanel
+
+local welcomeBarBG = Instance.new("Frame")
+welcomeBarBG.Position = UDim2.new(0, 28, 0, 132)
+welcomeBarBG.Size = UDim2.new(1, -56, 0, 6)
+welcomeBarBG.BackgroundColor3 = Color3.fromRGB(65, 73, 89)
+welcomeBarBG.BackgroundTransparency = 0.25
+welcomeBarBG.BorderSizePixel = 0
+welcomeBarBG.ClipsDescendants = true
+welcomeBarBG.Parent = welcomePanel
+
+local welcomeBarCorner = Instance.new("UICorner")
+welcomeBarCorner.CornerRadius = UDim.new(1, 0)
+welcomeBarCorner.Parent = welcomeBarBG
+
+local welcomeBar = Instance.new("Frame")
+welcomeBar.Size = UDim2.new(0, 0, 1, 0)
+welcomeBar.BackgroundColor3 = Color3.fromRGB(110, 165, 255)
+welcomeBar.BorderSizePixel = 0
+welcomeBar.Parent = welcomeBarBG
+
+local welcomeBarFillCorner = Instance.new("UICorner")
+welcomeBarFillCorner.CornerRadius = UDim.new(1, 0)
+welcomeBarFillCorner.Parent = welcomeBar
+
+local welcomePercent = Instance.new("TextLabel")
+welcomePercent.BackgroundTransparency = 1
+welcomePercent.Position = UDim2.new(0, 28, 0, 147)
+welcomePercent.Size = UDim2.new(0.5, 0, 0, 18)
+welcomePercent.Font = Enum.Font.GothamBold
+welcomePercent.Text = "0%"
+welcomePercent.TextSize = 10
+welcomePercent.TextColor3 = Color3.fromRGB(235, 240, 248)
+welcomePercent.TextXAlignment = Enum.TextXAlignment.Left
+welcomePercent.Parent = welcomePanel
+
+local welcomeStatus = Instance.new("TextLabel")
+welcomeStatus.BackgroundTransparency = 1
+welcomeStatus.Position = UDim2.new(0.5, 0, 0, 147)
+welcomeStatus.Size = UDim2.new(0.5, -28, 0, 18)
+welcomeStatus.Font = Enum.Font.GothamMedium
+welcomeStatus.Text = "INITIALIZING"
+welcomeStatus.TextSize = 8
+welcomeStatus.TextColor3 = Color3.fromRGB(110, 165, 255)
+welcomeStatus.TextXAlignment = Enum.TextXAlignment.Right
+welcomeStatus.Parent = welcomePanel
+
+TweenService:Create(welcomeOverlay, TweenInfo.new(0.3), {
+    BackgroundTransparency = 0.28
+}):Play()
+
+TweenService:Create(welcomePanel, TweenInfo.new(0.35), {
+    BackgroundTransparency = 0.08
+}):Play()
+
+local welcomeDuration = 12
+local welcomeStarted = os.clock()
+local welcomeMessages = {
+    "Initializing interface",
+    "Preparing script library",
+    "Checking menu components",
+    "Almost ready"
+}
+local welcomeLastMessage = 0
+
+while true do
+    local elapsed = os.clock() - welcomeStarted
+    local progress = math.clamp(elapsed / welcomeDuration, 0, 1)
+    local percent = math.floor(progress * 100)
+
+    welcomeBar.Size = UDim2.new(progress, 0, 1, 0)
+    welcomePercent.Text = tostring(percent) .. "%"
+
+    local messageIndex = math.min(
+        #welcomeMessages,
+        math.floor(progress * #welcomeMessages) + 1
+    )
+
+    if messageIndex ~= welcomeLastMessage then
+        welcomeLastMessage = messageIndex
+        welcomeSubtitle.Text = welcomeMessages[messageIndex]
+    end
+
+    if progress >= 1 then
+        break
+    end
+
+    task.wait(0.05)
+end
+
+welcomePercent.Text = "100%"
+welcomeStatus.Text = "READY"
+welcomeSubtitle.Text = "Welcome! Your script hub is ready."
+
+task.wait(0.45)
+
+TweenService:Create(welcomePanel, TweenInfo.new(0.22), {
+    BackgroundTransparency = 1
+}):Play()
+
+TweenService:Create(welcomeOverlay, TweenInfo.new(0.22), {
+    BackgroundTransparency = 1
+}):Play()
+
+task.wait(0.25)
+welcomeGui:Destroy()
+
+--==================================================
 -- COLORS
 --==================================================
 
