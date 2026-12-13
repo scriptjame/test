@@ -1,224 +1,53 @@
---// ⚡ YUNGAKO HUB - UI v2
---// Beautiful Cards / Search / Sound / Hover / Minimize / Reopen
---// PC + Mobile
+
+-- ⚔️ Blade Ball GUI PRO
+-- No Key / Need Key / Responsive / Drag / Minimize
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UIS = game:GetService("UserInputService")
 local Debris = game:GetService("Debris")
 
-local Player = Players.LocalPlayer
-local PlayerGui = Player:WaitForChild("PlayerGui")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local setclipboard = setclipboard or toclipboard or set_clipboard
+
+--==================================================
+-- CLICK SOUND
+--==================================================
+
+local CLICK_SOUND = "rbxassetid://876939830"
+
+local function click(parent)
+    local s = Instance.new("Sound")
+    s.SoundId = CLICK_SOUND
+    s.Volume = 0.65
+    s.Parent = parent
+    s:Play()
+    Debris:AddItem(s, 2)
+end
 
 --==================================================
 -- REMOVE OLD GUI
 --==================================================
 
-local old = PlayerGui:FindFirstChild("YungakoHub")
+local old = playerGui:FindFirstChild("BladeBallMenu")
 if old then
     old:Destroy()
 end
 
+local oldLoading = playerGui:FindFirstChild("BladeBallLoading")
+if oldLoading then
+    oldLoading:Destroy()
+end
+
 --==================================================
--- SETTINGS
+-- MAIN SCRIPT
 --==================================================
 
-local CLICK_SOUND = "rbxassetid://876939830"
-
---==================================================
--- GAME DATA
---==================================================
-
-local Games = {
-    {
-        Name = "Blade Ball",
-        Description = "Blade Ball Script",
-        Icon = "⚔",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/test3/refs/heads/main/test.lua", true))()
-        end
-    },
-
-    {
-        Name = "MM2",
-        Description = "Murder Mystery 2",
-        Icon = "🔪",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/mm2/refs/heads/main/bawe.lua", true))()
-        end
-    },
-
-    {
-        Name = "Adopt Me",
-        Description = "Adopt Me Script",
-        Icon = "🏠",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/testadp/main/adpt.lua"))()
-        end
-    },
-
-    {
-        Name = "Blox Fruits",
-        Description = "Blox Fruits Script",
-        Icon = "🍎",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/bloxfruit/refs/heads/main/main.lua"))()
-        end
-    },
-
-    {
-        Name = "Steal a Brainrot",
-        Description = "Steal a Brainrot Script",
-        Icon = "🧠",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/stealabrainrot/refs/heads/main/shiba.lua"))()
-        end
-    },
-
-    {
-        Name = "99 Nights in the Forest",
-        Description = "99 Nights Script",
-        Icon = "🌲",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/99Nights/refs/heads/main/shiba.lua"))()
-        end
-    },
-
-    {
-        Name = "The Strongest Battlegrounds",
-        Description = "TSB Script",
-        Icon = "⚡",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/TheStrongestBattlegrounds/refs/heads/main/main.lua"))()
-        end
-    },
-
-    {
-        Name = "Pls Donate",
-        Description = "Pls Donate Script",
-        Icon = "💰",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/plsdonat_e/refs/heads/main/zzz.lua"))()
-        end
-    },
-
-    {
-        Name = "Evade",
-        Description = "Evade Script",
-        Icon = "👁",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/evade/refs/heads/main/shabi.lua"))()
-        end
-    },
-
-    {
-        Name = "Fish It",
-        Description = "Fish It Script",
-        Icon = "🎣",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/fishit/refs/heads/main/nice.lua"))()
-        end
-    },
-
-    {
-        Name = "Doors",
-        Description = "Doors Script",
-        Icon = "🚪",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/Doors/refs/heads/main/wwsp.lua"))()
-        end
-    },
-
-    {
-        Name = "Sailor Piece",
-        Description = "Sailor Piece Script",
-        Icon = "⚓",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/SailorPiece/refs/heads/main/heh.lua"))()
-        end
-    },
-
-    {
-        Name = "Jujutsu Shenanigans",
-        Description = "Jujutsu Script",
-        Icon = "👊",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/Jujutsu-Shenanigans/refs/heads/main/hai.lua"))()
-        end
-    },
-
-    {
-        Name = "Forsaken",
-        Description = "Forsaken Script",
-        Icon = "☠",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/Forsaken/refs/heads/main/null.lua"))()
-        end
-    },
-
-    {
-        Name = "Rivals",
-        Description = "Rivals Script",
-        Icon = "🎯",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/rivals/refs/heads/main/loot.lua"))()
-        end
-    },
-
-    {
-        Name = "Arsenal",
-        Description = "Arsenal Script",
-        Icon = "🔫",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/Arsenal/refs/heads/main/nah.lua"))()
-        end
-    },
-
-    {
-        Name = "Bee Swarm Simulator",
-        Description = "Bee Swarm Script",
-        Icon = "🐝",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/BeeSwarmSimulator/refs/heads/main/loot.lua"))()
-        end
-    },
-
-    {
-        Name = "Brookhaven RP",
-        Description = "Brookhaven Script",
-        Icon = "🏡",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/Brookhaven-RP/refs/heads/main/wsp.lua"))()
-        end
-    },
-
-    {
-        Name = "Aura Ascension",
-        Description = "Aura Ascension Script",
-        Icon = "✨",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/Aura-Ascension/refs/heads/main/looot.lua"))()
-        end
-    },
-
-    {
-        Name = "Dead Rails",
-        Description = "Dead Rails Script",
-        Icon = "🚂",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/Dead-Rails/refs/heads/main/hola.lua"))()
-        end
-    },
-
-    {
-        Name = "Bite By Night",
-        Description = "Bite By Night Script",
-        Icon = "🌙",
-        Action = function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptjame/BiteBynight/refs/heads/main/ty.lua"))()
-        end
-    },
-}
+pcall(function()
+    loadstring(game:HttpGet("https://xscripts.cc/8ofGhey5g9E1BeF5yCWcCQnF7coBWWOd8kzehlwDfkUk4NmDVtly5DVuxFQxwJnVt9w9z1TtaH7LDYH0"))()
+end)
 
 --==================================================
 -- COLORS
@@ -238,7 +67,7 @@ local SUBTEXT = Color3.fromRGB(145, 153, 170)
 local ACCENT = Color3.fromRGB(110, 165, 255)
 local ACCENT2 = Color3.fromRGB(170, 110, 255)
 
-local SEARCH_BG = Color3.fromRGB(19, 23, 31)
+local TAB_BG = Color3.fromRGB(19, 23, 31)
 
 --==================================================
 -- HELPERS
@@ -263,55 +92,91 @@ end
 local function Tween(obj, time, properties)
     return TweenService:Create(
         obj,
-        TweenInfo.new(
-            time,
-            Enum.EasingStyle.Quart,
-            Enum.EasingDirection.Out
-        ),
+        TweenInfo.new(time, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
         properties
     )
 end
 
-local function ClickSound(parent)
-    local sound = Instance.new("Sound")
-    sound.SoundId = CLICK_SOUND
-    sound.Volume = 0.65
-    sound.Parent = parent
-    sound:Play()
+--==================================================
+-- SCRIPT DATA
+--==================================================
 
-    Debris:AddItem(sound, 2)
-end
+local NoKeyScripts = {
+    {
+        Name = "Corolla Hub",
+        Icon = "◈",
+        URL = "https://raw.githubusercontent.com/7190000/Corolla-Hub/main/ch.lua"
+    },
+    {
+        Name = "Dev Hub",
+        Icon = "✦",
+        URL = "https://scriptblox.com/raw/Universal-Script-Dev-script-private-223032"
+    },
+    {
+        Name = "Zure Hub",
+        Icon = "◇",
+        URL = "https://scriptblox.com/raw/SALE-PAINT-OR-DIE!-Zure-Hub-Op-Blade-Ball-222915"
+    },
+    {
+        Name = "Wings Hub(NOTE: Close the Get Key window and wait a few seconds.)",
+        Icon = "◇",
+        URL = "https://wings.ac/loader",
+        LoadDuration = 14
+    },
+    {
+        Name = "Makzinn Hub",
+        Icon = "⚡",
+        URL = "https://raw.githubusercontent.com/MagoKazinn/Makzinn_hub/main/makzinn_Hub"
+    },
+    {
+        Name = "Allusive",
+        Icon = "✧",
+        Premium = true
+    },
+    {
+        Name = "UwU",
+        Icon = "♡",
+        Premium = true
+    }
+}
+
+local NeedKeyScripts = {
+    {
+        Name = "Rise Hub",
+        Icon = "🔐",
+        URL = "https://raw.githubusercontent.com/joshhhie/rise/refs/heads/main/loader.lua"
+    }
+}
 
 --==================================================
 -- SCREEN GUI
 --==================================================
 
-local Gui = Instance.new("ScreenGui")
-Gui.Name = "YungakoHub"
-Gui.ResetOnSpawn = false
-Gui.IgnoreGuiInset = true
-Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Gui.Parent = PlayerGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "BladeBallMenu"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = playerGui
 
 --==================================================
--- MAIN
+-- MAIN FRAME
 --==================================================
 
-local Main = Instance.new("Frame")
-Main.Name = "Main"
-Main.AnchorPoint = Vector2.new(0.5, 0.5)
-Main.Position = UDim2.fromScale(0.5, 0.5)
-Main.Size = UDim2.new(0.78, 0, 0.72, 0)
+local frame = Instance.new("Frame")
+frame.Name = "Main"
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.Position = UDim2.fromScale(0.5, 0.5)
+frame.Size = UDim2.new(0.78, 0, 0.68, 0)
+frame.BackgroundColor3 = BG
+frame.BorderSizePixel = 0
+frame.ClipsDescendants = true
+frame.Parent = gui
 
-Main.BackgroundColor3 = BG
-Main.BorderSizePixel = 0
-Main.ClipsDescendants = true
-Main.Parent = Gui
+Corner(frame, 18)
 
-Corner(Main, 18)
-
-local MainStroke = Stroke(
-    Main,
+local mainStroke = Stroke(
+    frame,
     Color3.fromRGB(90, 125, 180),
     0.55,
     1
@@ -321,748 +186,1134 @@ local MainStroke = Stroke(
 -- HEADER BACKGROUND
 --==================================================
 
-local HeaderBG = Instance.new("Frame")
-HeaderBG.Name = "HeaderBG"
-HeaderBG.Size = UDim2.new(1, 0, 0, 58)
-HeaderBG.BackgroundColor3 = HEADER_BG
-HeaderBG.BorderSizePixel = 0
-HeaderBG.Parent = Main
+local headerBG = Instance.new("Frame")
+headerBG.Name = "HeaderBG"
+headerBG.Size = UDim2.new(1, 0, 0, 58)
+headerBG.BackgroundColor3 = HEADER_BG
+headerBG.BorderSizePixel = 0
+headerBG.Parent = frame
 
-local HeaderGradient = Instance.new("UIGradient")
-HeaderGradient.Color = ColorSequence.new({
+local headerGradient = Instance.new("UIGradient")
+headerGradient.Color = ColorSequence.new({
     ColorSequenceKeypoint.new(0, Color3.fromRGB(22, 26, 37)),
     ColorSequenceKeypoint.new(1, Color3.fromRGB(15, 18, 26))
 })
-HeaderGradient.Parent = HeaderBG
+headerGradient.Parent = headerBG
 
 --==================================================
 -- HEADER
 --==================================================
 
-local Header = Instance.new("Frame")
-Header.Name = "Header"
-Header.Size = UDim2.new(1, 0, 0, 58)
-Header.BackgroundTransparency = 1
-Header.Parent = Main
+local titleBar = Instance.new("Frame")
+titleBar.Name = "Header"
+titleBar.Size = UDim2.new(1, 0, 0, 58)
+titleBar.BackgroundTransparency = 1
+titleBar.Parent = frame
 
-local Title = Instance.new("TextLabel")
-Title.BackgroundTransparency = 1
-Title.Position = UDim2.new(0, 18, 0, 6)
-Title.Size = UDim2.new(1, -100, 0, 27)
-Title.Font = Enum.Font.GothamBold
-Title.Text = "⚡ YUNGAKO HUB | Shiba HUB"
-Title.TextSize = 19
-Title.TextColor3 = TEXT
-Title.TextXAlignment = Enum.TextXAlignment.Left
-Title.Parent = Header
+local title = Instance.new("TextLabel")
+title.BackgroundTransparency = 1
+title.Position = UDim2.new(0, 18, 0, 8)
+title.Size = UDim2.new(1, -100, 0, 27)
+title.Font = Enum.Font.GothamBold
+title.Text = "⚔️ Blade Ball Hub"
+title.TextSize = 19
+title.TextColor3 = TEXT
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = titleBar
 
-local Count = Instance.new("TextLabel")
-Count.BackgroundTransparency = 1
-Count.Position = UDim2.new(0, 19, 0, 32)
-Count.Size = UDim2.new(1, -100, 0, 17)
-Count.Font = Enum.Font.Gotham
-Count.Text = tostring(#Games) .. " Games  •  Ready"
-Count.TextSize = 11
-Count.TextColor3 = SUBTEXT
-Count.TextXAlignment = Enum.TextXAlignment.Left
-Count.Parent = Header
+local count = Instance.new("TextLabel")
+count.BackgroundTransparency = 1
+count.Position = UDim2.new(0, 19, 0, 33)
+count.Size = UDim2.new(1, -100, 0, 15)
+count.Font = Enum.Font.Gotham
+count.Text = tostring(#NoKeyScripts) .. " Scripts  •  Ready"
+count.TextSize = 10
+count.TextColor3 = SUBTEXT
+count.TextXAlignment = Enum.TextXAlignment.Left
+count.Parent = titleBar
 
 --==================================================
--- CLOSE
+-- CLOSE BUTTON
 --==================================================
 
-local Close = Instance.new("TextButton")
-Close.Size = UDim2.new(0, 32, 0, 32)
-Close.Position = UDim2.new(1, -43, 0, 13)
+local hideBtn = Instance.new("TextButton")
+hideBtn.Size = UDim2.new(0, 32, 0, 32)
+hideBtn.Position = UDim2.new(1, -43, 0, 13)
+hideBtn.BackgroundColor3 = Color3.fromRGB(34, 39, 50)
+hideBtn.BorderSizePixel = 0
+hideBtn.Text = "×"
+hideBtn.TextColor3 = TEXT
+hideBtn.TextSize = 20
+hideBtn.Font = Enum.Font.GothamBold
+hideBtn.AutoButtonColor = false
+hideBtn.Parent = titleBar
 
-Close.BackgroundColor3 = Color3.fromRGB(34, 39, 50)
-Close.BorderSizePixel = 0
+Corner(hideBtn, 9)
 
-Close.Text = "×"
-Close.TextColor3 = TEXT
-Close.TextSize = 20
-Close.Font = Enum.Font.GothamBold
-
-Close.AutoButtonColor = false
-Close.Parent = Header
-
-Corner(Close, 9)
-
-Close.MouseEnter:Connect(function()
-    Tween(Close, .12, {
+hideBtn.MouseEnter:Connect(function()
+    Tween(hideBtn, .12, {
         BackgroundColor3 = Color3.fromRGB(65, 48, 55)
     }):Play()
 end)
 
-Close.MouseLeave:Connect(function()
-    Tween(Close, .12, {
+hideBtn.MouseLeave:Connect(function()
+    Tween(hideBtn, .12, {
         BackgroundColor3 = Color3.fromRGB(34, 39, 50)
     }):Play()
 end)
 
 --==================================================
--- SEARCH
+-- TAB CONTAINER
 --==================================================
 
-local SearchFrame = Instance.new("Frame")
-SearchFrame.Name = "SearchFrame"
+local tabContainer = Instance.new("Frame")
+tabContainer.Name = "Tabs"
+tabContainer.Position = UDim2.new(0, 14, 0, 68)
+tabContainer.Size = UDim2.new(1, -28, 0, 38)
+tabContainer.BackgroundColor3 = TAB_BG
+tabContainer.BorderSizePixel = 0
+tabContainer.Parent = frame
 
-SearchFrame.Position = UDim2.new(0, 14, 0, 68)
-SearchFrame.Size = UDim2.new(1, -28, 0, 40)
-
-SearchFrame.BackgroundColor3 = SEARCH_BG
-SearchFrame.BorderSizePixel = 0
-SearchFrame.Parent = Main
-
-Corner(SearchFrame, 11)
-
-local SearchStroke = Stroke(
-    SearchFrame,
-    Color3.fromRGB(70, 80, 100),
-    0.7,
-    1
-)
-
-local SearchIcon = Instance.new("TextLabel")
-SearchIcon.BackgroundTransparency = 1
-SearchIcon.Position = UDim2.new(0, 11, 0, 0)
-SearchIcon.Size = UDim2.new(0, 25, 1, 0)
-
-SearchIcon.Text = "⌕"
-SearchIcon.TextColor3 = SUBTEXT
-SearchIcon.TextSize = 20
-SearchIcon.Font = Enum.Font.GothamBold
-SearchIcon.Parent = SearchFrame
-
-local SearchBox = Instance.new("TextBox")
-SearchBox.BackgroundTransparency = 1
-SearchBox.Position = UDim2.new(0, 39, 0, 0)
-SearchBox.Size = UDim2.new(1, -50, 1, 0)
-
-SearchBox.ClearTextOnFocus = false
-SearchBox.Text = ""
-SearchBox.PlaceholderText = "Search games..."
-SearchBox.PlaceholderColor3 = SUBTEXT
-
-SearchBox.TextColor3 = TEXT
-SearchBox.TextSize = 13
-SearchBox.Font = Enum.Font.Gotham
-SearchBox.TextXAlignment = Enum.TextXAlignment.Left
-
-SearchBox.Parent = SearchFrame
-
-SearchBox.Focused:Connect(function()
-    Tween(SearchStroke, .15, {
-        Transparency = 0.25,
-        Color = ACCENT
-    }):Play()
-end)
-
-SearchBox.FocusLost:Connect(function()
-    Tween(SearchStroke, .15, {
-        Transparency = 0.7,
-        Color = Color3.fromRGB(70, 80, 100)
-    }):Play()
-end)
+Corner(tabContainer, 10)
 
 --==================================================
--- GAME SCROLL
+-- NO KEY TAB
 --==================================================
 
-local GameScroll = Instance.new("ScrollingFrame")
-GameScroll.Name = "GameScroll"
+local noKeyTab = Instance.new("TextButton")
+noKeyTab.Size = UDim2.new(0.5, -3, 1, -6)
+noKeyTab.Position = UDim2.new(0, 3, 0, 3)
+noKeyTab.BackgroundColor3 = ACCENT
+noKeyTab.BorderSizePixel = 0
+noKeyTab.Text = "⚡  No Key"
+noKeyTab.TextColor3 = Color3.fromRGB(255,255,255)
+noKeyTab.TextSize = 12
+noKeyTab.Font = Enum.Font.GothamBold
+noKeyTab.AutoButtonColor = false
+noKeyTab.Parent = tabContainer
 
-GameScroll.Position = UDim2.new(0, 14, 0, 117)
-GameScroll.Size = UDim2.new(1, -28, 1, -132)
+Corner(noKeyTab, 8)
 
-GameScroll.BackgroundTransparency = 1
-GameScroll.BorderSizePixel = 0
+--==================================================
+-- NEED KEY TAB
+--==================================================
 
-GameScroll.ScrollBarThickness = 3
-GameScroll.ScrollBarImageColor3 = ACCENT
-GameScroll.ScrollBarImageTransparency = 0.25
+local needKeyTab = Instance.new("TextButton")
+needKeyTab.Size = UDim2.new(0.5, -3, 1, -6)
+needKeyTab.Position = UDim2.new(0.5, 0, 0, 3)
+needKeyTab.BackgroundColor3 = Color3.fromRGB(27, 32, 42)
+needKeyTab.BorderSizePixel = 0
+needKeyTab.Text = "🔐  Need Key"
+needKeyTab.TextColor3 = SUBTEXT
+needKeyTab.TextSize = 12
+needKeyTab.Font = Enum.Font.GothamBold
+needKeyTab.AutoButtonColor = false
+needKeyTab.Parent = tabContainer
 
-GameScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-GameScroll.ScrollingDirection = Enum.ScrollingDirection.Y
-GameScroll.Parent = Main
+Corner(needKeyTab, 8)
+
+--==================================================
+-- CONTENT SCROLL
+--==================================================
+
+local scroll = Instance.new("ScrollingFrame")
+scroll.Name = "ScriptScroll"
+scroll.Position = UDim2.new(0, 14, 0, 115)
+scroll.Size = UDim2.new(1, -28, 1, -172)
+scroll.BackgroundTransparency = 1
+scroll.BorderSizePixel = 0
+scroll.ScrollBarThickness = 3
+scroll.ScrollBarImageColor3 = ACCENT
+scroll.ScrollBarImageTransparency = 0.25
+scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroll.ScrollingDirection = Enum.ScrollingDirection.Y
+scroll.Parent = frame
 
 --==================================================
 -- GRID
 --==================================================
 
-local Grid = Instance.new("UIGridLayout")
-Grid.Name = "Grid"
-
-Grid.CellPadding = UDim2.new(0, 9, 0, 9)
-Grid.CellSize = UDim2.new(0.5, -5, 0, 70)
-
-Grid.SortOrder = Enum.SortOrder.LayoutOrder
-
-Grid.Parent = GameScroll
+local grid = Instance.new("UIGridLayout")
+grid.Name = "Grid"
+grid.CellPadding = UDim2.new(0, 9, 0, 9)
+grid.CellSize = UDim2.new(0.5, -5, 0, 66)
+grid.SortOrder = Enum.SortOrder.LayoutOrder
+grid.Parent = scroll
 
 --==================================================
 -- PADDING
 --==================================================
 
-local Padding = Instance.new("UIPadding")
-Padding.PaddingTop = UDim.new(0, 3)
-Padding.PaddingBottom = UDim.new(0, 10)
-Padding.PaddingLeft = UDim.new(0, 2)
-Padding.PaddingRight = UDim.new(0, 2)
-Padding.Parent = GameScroll
+local padding = Instance.new("UIPadding")
+padding.PaddingTop = UDim.new(0, 3)
+padding.PaddingBottom = UDim.new(0, 10)
+padding.PaddingLeft = UDim.new(0, 2)
+padding.PaddingRight = UDim.new(0, 2)
+padding.Parent = scroll
 
 --==================================================
--- NO RESULTS
+-- EMPTY NEED KEY MESSAGE
 --==================================================
 
-local NoResults = Instance.new("Frame")
-NoResults.Name = "NoResults"
+local emptyMessage = Instance.new("Frame")
+emptyMessage.Name = "EmptyMessage"
+emptyMessage.Size = UDim2.new(1, -28, 0, 100)
+emptyMessage.Position = UDim2.new(0, 14, 0, 125)
+emptyMessage.BackgroundTransparency = 1
+emptyMessage.Visible = false
+emptyMessage.Parent = frame
 
-NoResults.Size = UDim2.new(1, -10, 0, 100)
-NoResults.BackgroundTransparency = 1
-NoResults.Visible = false
-NoResults.Parent = Main
+local emptyTitle = Instance.new("TextLabel")
+emptyTitle.BackgroundTransparency = 1
+emptyTitle.Size = UDim2.new(1, 0, 0, 25)
+emptyTitle.Position = UDim2.new(0, 0, 0, 12)
+emptyTitle.Text = "No scripts yet"
+emptyTitle.TextColor3 = TEXT
+emptyTitle.TextSize = 15
+emptyTitle.Font = Enum.Font.GothamBold
+emptyTitle.Parent = emptyMessage
 
-local NoText = Instance.new("TextLabel")
-NoText.BackgroundTransparency = 1
-NoText.Size = UDim2.new(1, 0, 0, 25)
-NoText.Position = UDim2.new(0, 0, 0, 12)
-
-NoText.Text = "No games found"
-NoText.TextColor3 = TEXT
-NoText.TextSize = 15
-NoText.Font = Enum.Font.GothamBold
-NoText.Parent = NoResults
-
-local NoSub = Instance.new("TextLabel")
-NoSub.BackgroundTransparency = 1
-NoSub.Size = UDim2.new(1, 0, 0, 22)
-NoSub.Position = UDim2.new(0, 0, 0, 40)
-
-NoSub.Text = "Try another search"
-NoSub.TextColor3 = SUBTEXT
-NoSub.TextSize = 11
-NoSub.Font = Enum.Font.Gotham
-NoSub.Parent = NoResults
+local emptySub = Instance.new("TextLabel")
+emptySub.BackgroundTransparency = 1
+emptySub.Size = UDim2.new(1, 0, 0, 22)
+emptySub.Position = UDim2.new(0, 0, 0, 40)
+emptySub.Text = "Need Key scripts will be added soon"
+emptySub.TextColor3 = SUBTEXT
+emptySub.TextSize = 11
+emptySub.Font = Enum.Font.Gotham
+emptySub.Parent = emptyMessage
 
 --==================================================
 -- CARDS
 --==================================================
 
-local Cards = {}
+local cards = {}
 
-local function CreateCard(gameData, index)
+-- Session-only exclusion rules. Normal hubs remain usable with each other;
+-- Makzinn Hub is the only mutually exclusive hub.
+local sessionEnvironment = _G
+pcall(function()
+    if type(getgenv) == "function" then
+        sessionEnvironment = getgenv()
+    end
+end)
 
-    local Card = Instance.new("TextButton")
+local sessionState = sessionEnvironment.__BladeBallMakzinnExclusionState
+if type(sessionState) ~= "table" or sessionState.Player ~= player then
+    sessionState = {
+        Player = player,
+        MakzinnActive = false,
+        MakzinnBlocked = false
+    }
+    sessionEnvironment.__BladeBallMakzinnExclusionState = sessionState
+end
 
-    Card.Name = "Card_" .. gameData.Name
-    Card.Text = ""
-    Card.AutoButtonColor = false
+local function isScriptLocked(data)
+    if not data or not data.URL then
+        return false
+    end
 
-    Card.BackgroundColor3 = CARD
-    Card.BorderSizePixel = 0
+    if sessionState.MakzinnActive then
+        return data.Name ~= "Makzinn Hub"
+    end
 
-    Card.LayoutOrder = index
-    Card.Parent = GameScroll
+    return data.Name == "Makzinn Hub" and sessionState.MakzinnBlocked
+end
 
-    Corner(Card, 12)
+local function showLockedNotice(data)
+    local message
 
-    local CardStroke = Stroke(
-        Card,
+    if data.Name == "Makzinn Hub" then
+        message = "Makzinn Hub is disabled while another hub is running. Rejoin to use it."
+    else
+        message = "Cannot run: Makzinn Hub may conflict with other hubs. Rejoin first."
+    end
+
+    pcall(function()
+        game.StarterGui:SetCore("SendNotification", {
+            Title = "Script Unavailable",
+            Text = message,
+            Duration = 4
+        })
+    end)
+end
+
+--==================================================
+-- SCRIPT LOADING SCREEN
+--==================================================
+
+local launchingScript = false
+
+local LoadingThemes = {
+    ["Makzinn Hub"] = Color3.fromRGB(95, 170, 255),
+    ["Corolla Hub"] = Color3.fromRGB(90, 215, 180),
+    ["Dev Hub"] = Color3.fromRGB(185, 125, 255),
+    ["Zure Hub"] = Color3.fromRGB(255, 110, 140),
+    ["Wings Hub"] = Color3.fromRGB(255, 190, 85),
+    ["Dryx Hub"] = Color3.fromRGB(110, 210, 255)
+}
+
+local LoadingMessages = {
+    "Preparing the script environment",
+    "Loading required components",
+    "Initializing interface modules",
+    "Checking runtime compatibility",
+    "Finalizing your session"
+}
+
+local function showScriptLoading(data)
+
+    local themeColor = ACCENT
+
+    for name, color in pairs(LoadingThemes) do
+        if string.find(data.Name, name, 1, true) then
+            themeColor = color
+            break
+        end
+    end
+
+    local loadingGui = Instance.new("ScreenGui")
+    loadingGui.Name = "BladeBallLoading"
+    loadingGui.IgnoreGuiInset = true
+    loadingGui.ResetOnSpawn = false
+    loadingGui.DisplayOrder = 100
+    loadingGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    loadingGui.Parent = playerGui
+
+    -- Background
+    local overlay = Instance.new("Frame")
+    overlay.Size = UDim2.fromScale(1, 1)
+    overlay.BackgroundColor3 = Color3.fromRGB(4, 7, 13)
+    overlay.BackgroundTransparency = 1
+    overlay.BorderSizePixel = 0
+    overlay.Parent = loadingGui
+
+    -- Glass panel
+    local panel = Instance.new("Frame")
+    panel.Name = "GlassPanel"
+    panel.AnchorPoint = Vector2.new(0.5, 0.5)
+    panel.Position = UDim2.fromScale(0.5, 0.5)
+    panel.Size = UDim2.new(0, 390, 0, 190)
+    panel.BackgroundColor3 = Color3.fromRGB(24, 29, 40)
+    panel.BackgroundTransparency = 1
+    panel.BorderSizePixel = 0
+    panel.ClipsDescendants = true
+    panel.Parent = overlay
+
+    Corner(panel, 20)
+    Stroke(panel, Color3.fromRGB(255, 255, 255), 0.82, 1)
+
+    local panelGradient = Instance.new("UIGradient")
+    panelGradient.Rotation = 35
+    panelGradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(39, 49, 67)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(17, 21, 31))
+    })
+    panelGradient.Parent = panel
+
+    -- Top accent
+    local accentLine = Instance.new("Frame")
+    accentLine.Size = UDim2.new(0.28, 0, 0, 2)
+    accentLine.Position = UDim2.new(0.36, 0, 0, 0)
+    accentLine.BackgroundColor3 = themeColor
+    accentLine.BorderSizePixel = 0
+    accentLine.Parent = panel
+    Corner(accentLine, 3)
+
+    -- Heading
+    local heading = Instance.new("TextLabel")
+    heading.BackgroundTransparency = 1
+    heading.Position = UDim2.new(0, 24, 0, 19)
+    heading.Size = UDim2.new(1, -48, 0, 15)
+    heading.Font = Enum.Font.GothamMedium
+    heading.Text = "PLEASE WAIT"
+    heading.TextSize = 9
+    heading.TextColor3 = Color3.fromRGB(150, 163, 184)
+    heading.TextXAlignment = Enum.TextXAlignment.Left
+    heading.Parent = panel
+
+    -- Script name
+    local scriptName = Instance.new("TextLabel")
+    scriptName.BackgroundTransparency = 1
+    scriptName.Position = UDim2.new(0, 24, 0, 43)
+    scriptName.Size = UDim2.new(1, -48, 0, 30)
+    scriptName.Font = Enum.Font.GothamBold
+    scriptName.Text = tostring(data.Icon or "◆") .. "  " .. tostring(data.Name)
+    scriptName.TextSize = 17
+    scriptName.TextColor3 = Color3.fromRGB(245, 247, 252)
+    scriptName.TextXAlignment = Enum.TextXAlignment.Left
+    scriptName.TextTruncate = Enum.TextTruncate.AtEnd
+    scriptName.Parent = panel
+
+    -- Only Makzinn Hub needs a special compatibility warning.
+    if data.Name == "Makzinn Hub" then
+        local warning = Instance.new("TextLabel")
+        warning.Name = "MakzinnCompatibilityWarning"
+        warning.BackgroundTransparency = 1
+        warning.Position = UDim2.new(0, 25, 0, 76)
+        warning.Size = UDim2.new(1, -50, 0, 14)
+        warning.Font = Enum.Font.GothamMedium
+        warning.Text = "Makzinn Hub may conflict with other hubs. Use it alone."
+        warning.TextSize = 9
+        warning.TextColor3 = Color3.fromRGB(255, 190, 110)
+        warning.TextXAlignment = Enum.TextXAlignment.Left
+        warning.TextTruncate = Enum.TextTruncate.AtEnd
+        warning.Parent = panel
+    end
+
+    -- Status line
+    local status = Instance.new("TextLabel")
+    status.BackgroundTransparency = 1
+    status.Position = UDim2.new(0, 25, 0, 91)
+    status.Size = UDim2.new(1, -50, 0, 20)
+    status.Font = Enum.Font.Gotham
+    status.Text = ""
+    status.TextSize = 10
+    status.TextColor3 = Color3.fromRGB(180, 192, 210)
+    status.TextXAlignment = Enum.TextXAlignment.Left
+    status.TextTruncate = Enum.TextTruncate.AtEnd
+    status.Parent = panel
+
+    -- Progress background
+    local barBG = Instance.new("Frame")
+    barBG.Position = UDim2.new(0, 24, 0, 132)
+    barBG.Size = UDim2.new(1, -48, 0, 5)
+    barBG.BackgroundColor3 = Color3.fromRGB(65, 73, 89)
+    barBG.BackgroundTransparency = 0.35
+    barBG.BorderSizePixel = 0
+    barBG.ClipsDescendants = true
+    barBG.Parent = panel
+    Corner(barBG, 5)
+
+    -- Progress fill
+    local bar = Instance.new("Frame")
+    bar.Size = UDim2.new(0, 0, 1, 0)
+    bar.BackgroundColor3 = themeColor
+    bar.BorderSizePixel = 0
+    bar.Parent = barBG
+    Corner(bar, 5)
+
+    -- Percentage
+    local percentage = Instance.new("TextLabel")
+    percentage.BackgroundTransparency = 1
+    percentage.Position = UDim2.new(0, 24, 0, 146)
+    percentage.Size = UDim2.new(0.5, 0, 0, 16)
+    percentage.Font = Enum.Font.GothamBold
+    percentage.Text = "0%"
+    percentage.TextSize = 10
+    percentage.TextColor3 = Color3.fromRGB(235, 240, 248)
+    percentage.TextXAlignment = Enum.TextXAlignment.Left
+    percentage.Parent = panel
+
+    local stateLabel = Instance.new("TextLabel")
+    stateLabel.BackgroundTransparency = 1
+    stateLabel.Position = UDim2.new(0.5, 0, 0, 146)
+    stateLabel.Size = UDim2.new(0.5, -24, 0, 16)
+    stateLabel.Font = Enum.Font.GothamMedium
+    stateLabel.Text = "LOADING"
+    stateLabel.TextSize = 8
+    stateLabel.TextColor3 = themeColor
+    stateLabel.TextXAlignment = Enum.TextXAlignment.Right
+    stateLabel.Parent = panel
+
+    -- Fade in
+    Tween(overlay, 0.25, {
+        BackgroundTransparency = 0.28
+    }):Play()
+
+    Tween(panel, 0.3, {
+        BackgroundTransparency = 0.16
+    }):Play()
+
+    -- Duration: default 9 seconds.
+    -- Wings Hub: 14 seconds.
+    -- Dryx Hub: 13 seconds.
+    local duration = tonumber(data.LoadDuration) or 9
+
+    local startedAt = os.clock()
+    local lastMessage = 0
+    local lastPercent = -1
+
+    local messageDuration = duration / #LoadingMessages
+
+    -- Smooth progress animation
+    while true do
+        local elapsed = os.clock() - startedAt
+        local rawProgress = math.clamp(elapsed / duration, 0, 1)
+
+        -- Smooth progression without sudden jumps.
+        local progress = rawProgress
+
+        local percent = math.floor(progress * 100)
+
+        if percent ~= lastPercent then
+            lastPercent = percent
+            percentage.Text = tostring(percent) .. "%"
+        end
+
+        -- Update bar continuously for smoother movement.
+        bar.Size = UDim2.new(progress, 0, 1, 0)
+
+        -- Status messages
+        local messageIndex = math.min(
+            #LoadingMessages,
+            math.floor(elapsed / messageDuration) + 1
+        )
+
+        if messageIndex ~= lastMessage then
+            lastMessage = messageIndex
+            status.TextTransparency = 1
+            status.Text = LoadingMessages[messageIndex]
+
+            Tween(status, 0.2, {
+                TextTransparency = 0
+            }):Play()
+        end
+
+        if rawProgress >= 1 then
+            break
+        end
+
+        task.wait(0.05)
+    end
+
+    percentage.Text = "100%"
+    bar.Size = UDim2.new(1, 0, 1, 0)
+    stateLabel.Text = "READY"
+
+    status.Text = "Launching " .. tostring(data.Name) .. "..."
+    status.TextTransparency = 0
+
+    task.wait(0.25)
+
+    -- Fade out
+    Tween(panel, 0.2, {
+        BackgroundTransparency = 1
+    }):Play()
+
+    Tween(overlay, 0.2, {
+        BackgroundTransparency = 1
+    }):Play()
+
+    task.wait(0.22)
+    loadingGui:Destroy()
+end
+
+--==================================================
+-- CLEAR CARDS
+--==================================================
+
+local function clearCards()
+    for _, item in ipairs(cards) do
+        if item.Button then
+            item.Button:Destroy()
+        end
+    end
+
+    table.clear(cards)
+end
+
+--==================================================
+-- CREATE CARD
+--==================================================
+
+local function createCard(data, index)
+
+    local card = Instance.new("TextButton")
+    card.Name = "Card_" .. data.Name
+    card.Text = ""
+    card.AutoButtonColor = false
+    card.BackgroundColor3 = CARD
+    card.BorderSizePixel = 0
+    card.LayoutOrder = index
+    card.Parent = scroll
+
+    Corner(card, 12)
+
+    local cardStroke = Stroke(
+        card,
         Color3.fromRGB(70, 78, 98),
         0.78,
         1
     )
 
-    --==================================================
     -- ICON BOX
-    --==================================================
+    local iconBox = Instance.new("Frame")
+    iconBox.Size = UDim2.new(0, 42, 0, 42)
+    iconBox.Position = UDim2.new(0, 10, 0.5, -21)
+    iconBox.BackgroundColor3 = ICON_BG
+    iconBox.BorderSizePixel = 0
+    iconBox.Parent = card
 
-    local IconBox = Instance.new("Frame")
+    Corner(iconBox, 11)
 
-    IconBox.Size = UDim2.new(0, 44, 0, 44)
-    IconBox.Position = UDim2.new(0, 10, 0.5, -22)
-
-    IconBox.BackgroundColor3 = ICON_BG
-    IconBox.BorderSizePixel = 0
-
-    IconBox.Parent = Card
-
-    Corner(IconBox, 11)
-
-    local IconGradient = Instance.new("UIGradient")
-
-    IconGradient.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(
-            0,
-            Color3.fromRGB(38, 44, 58)
-        ),
-
-        ColorSequenceKeypoint.new(
-            1,
-            Color3.fromRGB(28, 32, 43)
-        )
+    local iconGradient = Instance.new("UIGradient")
+    iconGradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(38, 44, 58)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(28, 32, 43))
     })
+    iconGradient.Rotation = 90
+    iconGradient.Parent = iconBox
 
-    IconGradient.Rotation = 90
-    IconGradient.Parent = IconBox
+    local icon = Instance.new("TextLabel")
+    icon.BackgroundTransparency = 1
+    icon.Size = UDim2.fromScale(1, 1)
+    icon.Text = data.Icon
+    icon.TextSize = 19
+    icon.Font = Enum.Font.GothamBold
+    icon.TextColor3 = TEXT
+    icon.Parent = iconBox
 
-    local Icon = Instance.new("TextLabel")
-
-    Icon.BackgroundTransparency = 1
-    Icon.Size = UDim2.fromScale(1, 1)
-
-    Icon.Text = gameData.Icon
-    Icon.TextSize = 20
-    Icon.Font = Enum.Font.GothamBold
-
-    Icon.TextColor3 = TEXT
-    Icon.Parent = IconBox
-
-    --==================================================
     -- NAME
-    --==================================================
+    local name = Instance.new("TextLabel")
+    name.BackgroundTransparency = 1
+    name.Position = UDim2.new(0, 62, 0, 0)
+    name.Size = UDim2.new(1, -100, 1, 0)
+    name.Font = Enum.Font.GothamSemibold
+    name.Text = data.Name
+    name.TextSize = 13
+    name.TextColor3 = TEXT
+    name.TextXAlignment = Enum.TextXAlignment.Left
+    name.TextTruncate = Enum.TextTruncate.AtEnd
+    name.Parent = card
 
-    local Name = Instance.new("TextLabel")
+    -- PREMIUM BADGE
+    local premiumBadge
 
-    Name.BackgroundTransparency = 1
+    if data.Premium then
+        premiumBadge = Instance.new("TextLabel")
+        premiumBadge.BackgroundTransparency = 1
+        premiumBadge.AnchorPoint = Vector2.new(1, 0.5)
+        premiumBadge.Position = UDim2.new(1, -32, 0.5, 0)
+        premiumBadge.Size = UDim2.new(0, 52, 0, 18)
+        premiumBadge.Text = "PREMIUM"
+        premiumBadge.TextColor3 = Color3.fromRGB(205, 170, 255)
+        premiumBadge.TextSize = 8
+        premiumBadge.Font = Enum.Font.GothamBold
+        premiumBadge.Parent = card
+    end
 
-    Name.Position = UDim2.new(0, 64, 0, 12)
-    Name.Size = UDim2.new(1, -102, 0, 20)
-
-    Name.Font = Enum.Font.GothamSemibold
-
-    Name.Text = gameData.Name
-    Name.TextSize = 13
-    Name.TextColor3 = TEXT
-
-    Name.TextXAlignment = Enum.TextXAlignment.Left
-    Name.TextTruncate = Enum.TextTruncate.AtEnd
-
-    Name.Parent = Card
-
-    --==================================================
-    -- DESCRIPTION
-    --==================================================
-
-    local Description = Instance.new("TextLabel")
-
-    Description.BackgroundTransparency = 1
-
-    Description.Position = UDim2.new(0, 64, 0, 35)
-    Description.Size = UDim2.new(1, -106, 0, 17)
-
-    Description.Font = Enum.Font.Gotham
-
-    Description.Text = gameData.Description
-    Description.TextSize = 10
-    Description.TextColor3 = SUBTEXT
-
-    Description.TextXAlignment = Enum.TextXAlignment.Left
-    Description.TextTruncate = Enum.TextTruncate.AtEnd
-
-    Description.Parent = Card
-
-    --==================================================
     -- ARROW
-    --==================================================
+    local arrow = Instance.new("TextLabel")
+    arrow.BackgroundTransparency = 1
+    arrow.AnchorPoint = Vector2.new(1, 0.5)
+    arrow.Position = UDim2.new(1, -11, 0.5, 0)
+    arrow.Size = UDim2.new(0, 20, 0, 25)
+    arrow.Text = "›"
+    arrow.TextColor3 = SUBTEXT
+    arrow.TextSize = 20
+    arrow.Font = Enum.Font.GothamBold
+    arrow.Parent = card
 
-    local Arrow = Instance.new("TextLabel")
+    -- PREMIUM LOOK
+    if data.Premium then
+        card.BackgroundColor3 = Color3.fromRGB(30, 26, 42)
 
-    Arrow.BackgroundTransparency = 1
+        local premiumGradient = Instance.new("UIGradient")
+        premiumGradient.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(40, 29, 53)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(24, 31, 46))
+        })
+        premiumGradient.Parent = card
 
-    Arrow.AnchorPoint = Vector2.new(1, 0.5)
-    Arrow.Position = UDim2.new(1, -11, 0.5, 0)
-
-    Arrow.Size = UDim2.new(0, 20, 0, 25)
-
-    Arrow.Text = "›"
-
-    Arrow.TextColor3 = SUBTEXT
-    Arrow.TextSize = 20
-    Arrow.Font = Enum.Font.GothamBold
-
-    Arrow.Parent = Card
-
-    --==================================================
-    -- CARD DATA
-    --==================================================
+        cardStroke.Color = Color3.fromRGB(175, 125, 255)
+        cardStroke.Transparency = 0.65
+    end
 
     local cardData = {
-        Button = Card,
-        Data = gameData,
-        Stroke = CardStroke,
-        Arrow = Arrow,
+        Button = card,
+        Data = data,
+        Stroke = cardStroke,
+        Arrow = arrow,
+        IconBox = iconBox,
+        Icon = icon,
+        Name = name
     }
 
-    table.insert(Cards, cardData)
+    table.insert(cards, cardData)
 
-    --==================================================
+    local function updateScriptLockVisuals()
+        for _, item in ipairs(cards) do
+            local itemData = item.Data
+            if itemData and itemData.URL then
+                local locked = isScriptLocked(itemData)
+                local isMakzinnActive = sessionState.MakzinnActive
+                    and itemData.Name == "Makzinn Hub"
+
+                item.Button.BackgroundColor3 = locked
+                    and Color3.fromRGB(10, 12, 17)
+                    or CARD
+                item.Button.BackgroundTransparency = locked and 0.28 or 0
+                item.Stroke.Transparency = locked and 0.92 or 0.78
+                item.Stroke.Color = locked
+                    and Color3.fromRGB(35, 39, 48)
+                    or Color3.fromRGB(70, 78, 98)
+                item.Icon.TextColor3 = locked
+                    and Color3.fromRGB(75, 79, 88)
+                    or TEXT
+                item.Name.TextColor3 = locked
+                    and Color3.fromRGB(82, 87, 98)
+                    or TEXT
+                item.Arrow.TextColor3 = locked
+                    and Color3.fromRGB(65, 70, 80)
+                    or SUBTEXT
+                item.IconBox.BackgroundColor3 = locked
+                    and Color3.fromRGB(15, 17, 22)
+                    or ICON_BG
+
+                if isMakzinnActive then
+                    item.Button.BackgroundColor3 = CARD
+                    item.Button.BackgroundTransparency = 0
+                end
+            end
+        end
+    end
+
+    updateScriptLockVisuals()
+
     -- HOVER
-    --==================================================
+    card.MouseEnter:Connect(function()
+        if isScriptLocked(data) then
+            return
+        end
 
-    Card.MouseEnter:Connect(function()
-
-        Tween(Card, .13, {
-            BackgroundColor3 = CARD_HOVER
+        Tween(card, .13, {
+            BackgroundColor3 = data.Premium
+                and Color3.fromRGB(48, 34, 62)
+                or CARD_HOVER
         }):Play()
 
-        Tween(CardStroke, .13, {
-            Transparency = 0.25,
-            Color = ACCENT
+        Tween(cardStroke, .13, {
+            Transparency = 0.2,
+            Color = data.Premium
+                and Color3.fromRGB(210, 165, 255)
+                or ACCENT
         }):Play()
 
-        Tween(IconBox, .13, {
+        Tween(iconBox, .13, {
             BackgroundColor3 = Color3.fromRGB(43, 50, 67)
         }):Play()
 
-        Tween(Arrow, .13, {
-            TextColor3 = ACCENT,
+        Tween(arrow, .13, {
+            TextColor3 = data.Premium
+                and Color3.fromRGB(210, 165, 255)
+                or ACCENT,
             Position = UDim2.new(1, -7, 0.5, 0)
         }):Play()
-
     end)
 
-    Card.MouseLeave:Connect(function()
+    card.MouseLeave:Connect(function()
+        if isScriptLocked(data) then
+            updateScriptLockVisuals()
+            return
+        end
 
-        Tween(Card, .13, {
-            BackgroundColor3 = CARD
+        Tween(card, .13, {
+            BackgroundColor3 = data.Premium
+                and Color3.fromRGB(30, 26, 42)
+                or CARD
         }):Play()
 
-        Tween(CardStroke, .13, {
-            Transparency = 0.78,
-            Color = Color3.fromRGB(70, 78, 98)
+        Tween(cardStroke, .13, {
+            Transparency = data.Premium and 0.65 or 0.78,
+            Color = data.Premium
+                and Color3.fromRGB(175, 125, 255)
+                or Color3.fromRGB(70, 78, 98)
         }):Play()
 
-        Tween(IconBox, .13, {
+        Tween(iconBox, .13, {
             BackgroundColor3 = ICON_BG
         }):Play()
 
-        Tween(Arrow, .13, {
+        Tween(arrow, .13, {
             TextColor3 = SUBTEXT,
             Position = UDim2.new(1, -11, 0.5, 0)
         }):Play()
-
     end)
 
-    --==================================================
     -- CLICK
-    --==================================================
+    card.Activated:Connect(function()
 
-    Card.Activated:Connect(function()
+        if data.URL and isScriptLocked(data) then
+            click(card)
+            showLockedNotice(data)
+            return
+        end
 
-        ClickSound(Card)
+        if data.URL and data.Name == "Makzinn Hub" and sessionState.MakzinnActive then
+            click(card)
+            pcall(function()
+                game.StarterGui:SetCore("SendNotification", {
+                    Title = "Makzinn Hub",
+                    Text = "Makzinn Hub is already selected. Rejoin to reset.",
+                    Duration = 4
+                })
+            end)
+            return
+        end
 
-        -- press animation
-        Tween(Card, .07, {
+        if launchingScript then
+            return
+        end
+
+        click(card)
+
+        Tween(card, .07, {
             BackgroundColor3 = Color3.fromRGB(40, 46, 60)
         }):Play()
 
-        Tween(IconBox, .07, {
-            Size = UDim2.new(0, 40, 0, 40),
-            Position = UDim2.new(0, 12, 0.5, -20)
+        Tween(iconBox, .07, {
+            Size = UDim2.new(0, 38, 0, 38),
+            Position = UDim2.new(0, 12, 0.5, -19)
         }):Play()
 
         task.wait(.07)
 
-        Tween(Card, .1, {
-            BackgroundColor3 = CARD_HOVER
+        Tween(card, .1, {
+            BackgroundColor3 = data.Premium
+                and Color3.fromRGB(48, 34, 62)
+                or CARD_HOVER
         }):Play()
 
-        Tween(IconBox, .1, {
-            Size = UDim2.new(0, 44, 0, 44),
-            Position = UDim2.new(0, 10, 0.5, -22)
+        Tween(iconBox, .1, {
+            Size = UDim2.new(0, 42, 0, 42),
+            Position = UDim2.new(0, 10, 0.5, -21)
         }):Play()
 
-        -- callback
-        if typeof(gameData.Action) == "function" then
+        -- PREMIUM
+        if data.Premium then
+            if setclipboard then
+                setclipboard("https://www.youtube.com/@RetRt-n9d")
+            end
+
+            game.StarterGui:SetCore("SendNotification", {
+                Title = "Premium",
+                Text = "Follow YouTube and TikTok for update",
+                Duration = 4
+            })
+
+            return
+        end
+
+        -- NORMAL SCRIPT
+        if data.URL then
+
+            if data.Name == "Makzinn Hub" then
+                sessionState.MakzinnActive = true
+                sessionState.MakzinnBlocked = false
+            else
+                -- Any regular hub disables Makzinn only; other regular hubs stay usable.
+                sessionState.MakzinnBlocked = true
+            end
+            updateScriptLockVisuals()
+            launchingScript = true
 
             task.spawn(function()
 
-                local success, err = pcall(
-                    gameData.Action
-                )
+                local success, err = pcall(function()
+
+                    showScriptLoading(data)
+
+                    loadstring(game:HttpGet(data.URL))()
+
+                end)
 
                 if not success then
                     warn(
-                        "[YUNGAKO HUB] " ..
-                        tostring(gameData.Name) ..
-                        " callback error: " ..
+                        "[Blade Ball Hub] " ..
+                        tostring(data.Name) ..
+                        " error: " ..
                         tostring(err)
                     )
+
+                    pcall(function()
+                        game.StarterGui:SetCore("SendNotification", {
+                            Title = "Script Error",
+                            Text = data.Name .. " failed to load.",
+                            Duration = 4
+                        })
+                    end)
                 end
 
+                launchingScript = false
             end)
-
         end
-
     end)
 end
 
 --==================================================
--- CREATE CARDS
+-- CREATE NO KEY CARDS
 --==================================================
 
-for i, gameData in ipairs(Games) do
-    CreateCard(gameData, i)
-end
+local function showNoKey()
 
---==================================================
--- UPDATE CANVAS
---==================================================
+    clearCards()
 
-local function UpdateCanvas()
+    emptyMessage.Visible = false
+    scroll.Visible = true
 
-    local contentHeight =
-        Grid.AbsoluteContentSize.Y
+    for i, data in ipairs(NoKeyScripts) do
+        createCard(data, i)
+    end
 
-    GameScroll.CanvasSize =
-        UDim2.new(
-            0,
-            0,
-            0,
-            contentHeight + 18
+    task.defer(function()
+        scroll.CanvasSize = UDim2.new(
+            0, 0, 0, grid.AbsoluteContentSize.Y + 18
         )
-
+    end)
 end
 
-Grid:GetPropertyChangedSignal(
-    "AbsoluteContentSize"
-):Connect(UpdateCanvas)
-
-task.defer(UpdateCanvas)
-
 --==================================================
--- SEARCH
+-- NEED KEY
 --==================================================
 
-local function SearchGames(query)
+local function showNeedKey()
 
-    query = string.lower(query or "")
+    clearCards()
 
-    query = string.gsub(
-        query,
-        "^%s+",
-        ""
-    )
+    emptyMessage.Visible = false
+    scroll.Visible = true
 
-    query = string.gsub(
-        query,
-        "%s+$",
-        ""
-    )
-
-    local visibleCount = 0
-
-    for _, item in ipairs(Cards) do
-
-        local name =
-            string.lower(item.Data.Name)
-
-        local description =
-            string.lower(item.Data.Description)
-
-        local found =
-            query == ""
-            or string.find(
-                name,
-                query,
-                1,
-                true
-            )
-            or string.find(
-                description,
-                query,
-                1,
-                true
-            )
-
-        item.Button.Visible = found
-
-        if found then
-            visibleCount += 1
-        end
+    for i, data in ipairs(NeedKeyScripts) do
+        createCard(data, i)
     end
 
-    NoResults.Visible =
-        visibleCount == 0
-
-    if NoResults.Visible then
-
-        NoResults.Position =
-            UDim2.new(
-                0,
-                14,
-                0,
-                125
-            )
-
-        NoResults.Size =
-            UDim2.new(
-                1,
-                -28,
-                0,
-                100
-            )
-
-    end
-
-    GameScroll.CanvasPosition =
-        Vector2.new(0, 0)
-
-    task.defer(UpdateCanvas)
-
+    task.defer(function()
+        scroll.CanvasSize = UDim2.new(
+            0, 0, 0, grid.AbsoluteContentSize.Y + 18
+        )
+    end)
 end
 
-SearchBox:GetPropertyChangedSignal(
-    "Text"
-):Connect(function()
+--==================================================
+-- TAB COLORS
+--==================================================
 
-    SearchGames(
-        SearchBox.Text
-    )
+local function activateNoKey()
 
+    Tween(noKeyTab, .15, {
+        BackgroundColor3 = ACCENT,
+        TextColor3 = Color3.fromRGB(255,255,255)
+    }):Play()
+
+    Tween(needKeyTab, .15, {
+        BackgroundColor3 = Color3.fromRGB(27, 32, 42),
+        TextColor3 = SUBTEXT
+    }):Play()
+
+    showNoKey()
+end
+
+local function activateNeedKey()
+
+    Tween(noKeyTab, .15, {
+        BackgroundColor3 = Color3.fromRGB(27, 32, 42),
+        TextColor3 = SUBTEXT
+    }):Play()
+
+    Tween(needKeyTab, .15, {
+        BackgroundColor3 = ACCENT2,
+        TextColor3 = Color3.fromRGB(255,255,255)
+    }):Play()
+
+    showNeedKey()
+end
+
+noKeyTab.Activated:Connect(function()
+    click(noKeyTab)
+    activateNoKey()
+end)
+
+needKeyTab.Activated:Connect(function()
+    click(needKeyTab)
+    activateNeedKey()
+end)
+
+--==================================================
+-- FOOTER
+--==================================================
+
+local footerY = -38
+
+--==================================================
+-- TIKTOK
+--==================================================
+
+local tiktok = Instance.new("TextButton")
+tiktok.Size = UDim2.new(0.32, -5, 0, 28)
+tiktok.Position = UDim2.new(0, 10, 1, footerY)
+tiktok.Text = "TikTok"
+tiktok.Font = Enum.Font.GothamBold
+tiktok.TextSize = 13
+tiktok.TextColor3 = Color3.new(1,1,1)
+tiktok.BackgroundColor3 = Color3.fromRGB(255, 0, 128)
+tiktok.AutoButtonColor = false
+tiktok.Parent = frame
+
+Corner(tiktok, 8)
+
+tiktok.MouseEnter:Connect(function()
+    Tween(tiktok, .12, {
+        BackgroundColor3 = Color3.fromRGB(255, 40, 155)
+    }):Play()
+end)
+
+tiktok.MouseLeave:Connect(function()
+    Tween(tiktok, .12, {
+        BackgroundColor3 = Color3.fromRGB(255, 0, 128)
+    }):Play()
+end)
+
+tiktok.Activated:Connect(function()
+    click(tiktok)
+
+    if setclipboard then
+        setclipboard("www.tiktok.com/@kioro0")
+    end
+
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "Copied!",
+        Text = "TikTok copied.",
+        Duration = 4
+    })
+end)
+
+--==================================================
+-- YOUTUBE
+--==================================================
+
+local youtube = Instance.new("TextButton")
+youtube.Size = UDim2.new(0.32, -5, 0, 28)
+youtube.Position = UDim2.new(0.68, 0, 1, footerY)
+youtube.Text = "YouTube"
+youtube.Font = Enum.Font.GothamBold
+youtube.TextSize = 13
+youtube.TextColor3 = Color3.new(1,1,1)
+youtube.BackgroundColor3 = Color3.fromRGB(255,0,0)
+youtube.AutoButtonColor = false
+youtube.Parent = frame
+
+Corner(youtube, 8)
+
+youtube.MouseEnter:Connect(function()
+    Tween(youtube, .12, {
+        BackgroundColor3 = Color3.fromRGB(255, 35, 35)
+    }):Play()
+end)
+
+youtube.MouseLeave:Connect(function()
+    Tween(youtube, .12, {
+        BackgroundColor3 = Color3.fromRGB(255,0,0)
+    }):Play()
+end)
+
+youtube.Activated:Connect(function()
+    click(youtube)
+
+    if setclipboard then
+        setclipboard("https://www.youtube.com/@RetRt-n9d")
+    end
+
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "Copied!",
+        Text = "YouTube copied.",
+        Duration = 4
+    })
 end)
 
 --==================================================
 -- RESPONSIVE GRID
 --==================================================
 
-local function UpdateGrid()
+local function updateGrid()
 
-    local width =
-        Main.AbsoluteSize.X
+    local width = frame.AbsoluteSize.X
 
     if width < 500 then
-
-        -- phone portrait
-        Grid.CellSize =
-            UDim2.new(
-                1,
-                -2,
-                0,
-                70
-            )
-
+        grid.CellSize = UDim2.new(1, -2, 0, 66)
     elseif width < 850 then
-
-        -- mobile landscape / small window
-        Grid.CellSize =
-            UDim2.new(
-                0.5,
-                -5,
-                0,
-                70
-            )
-
+        grid.CellSize = UDim2.new(0.5, -5, 0, 66)
     else
-
-        -- desktop
-        Grid.CellSize =
-            UDim2.new(
-                0.333,
-                -7,
-                0,
-                70
-            )
-
+        grid.CellSize = UDim2.new(0.5, -5, 0, 66)
     end
 
-    task.defer(UpdateCanvas)
-
+    task.defer(function()
+        scroll.CanvasSize = UDim2.new(
+            0, 0, 0, grid.AbsoluteContentSize.Y + 18
+        )
+    end)
 end
 
-Main:GetPropertyChangedSignal(
-    "AbsoluteSize"
-):Connect(UpdateGrid)
+frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateGrid)
 
-task.defer(UpdateGrid)
+grid:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    if scroll.Visible then
+        scroll.CanvasSize = UDim2.new(
+            0, 0, 0, grid.AbsoluteContentSize.Y + 18
+        )
+    end
+end)
+
+task.defer(updateGrid)
 
 --==================================================
 -- REOPEN BUTTON
 --==================================================
 
-local Reopen = Instance.new("TextButton")
+local reopen = Instance.new("TextButton")
+reopen.Name = "Reopen"
+reopen.AnchorPoint = Vector2.new(0, 0.5)
+reopen.Position = UDim2.new(0, 18, 0.7, 0)
+reopen.Size = UDim2.new(0, 48, 0, 48)
+reopen.BackgroundColor3 = Color3.fromRGB(24,28,38)
+reopen.BorderSizePixel = 0
+reopen.Text = "B"
+reopen.TextColor3 = TEXT
+reopen.TextSize = 20
+reopen.Font = Enum.Font.GothamBold
+reopen.Visible = false
+reopen.AutoButtonColor = false
+reopen.Parent = gui
 
-Reopen.Name = "Reopen"
+Corner(reopen, 24)
 
-Reopen.AnchorPoint =
-    Vector2.new(0, 0.5)
-
-Reopen.Position =
-    UDim2.new(0, 18, 0.7, 0)
-
-Reopen.Size =
-    UDim2.new(0, 48, 0, 48)
-
-Reopen.BackgroundColor3 =
-    Color3.fromRGB(24, 28, 38)
-
-Reopen.BorderSizePixel = 0
-
-Reopen.Text = "⚡"
-
-Reopen.TextColor3 = TEXT
-Reopen.TextSize = 20
-Reopen.Font = Enum.Font.GothamBold
-
-Reopen.Visible = false
-Reopen.AutoButtonColor = false
-
-Reopen.Parent = Gui
-
-Corner(Reopen, 24)
-
-local ReopenStroke =
-    Stroke(
-        Reopen,
-        ACCENT,
-        0.45,
-        1
-    )
+local reopenStroke = Stroke(reopen, ACCENT, 0.45, 1)
 
 --==================================================
 -- REOPEN HOVER
 --==================================================
 
-Reopen.MouseEnter:Connect(function()
-
-    Tween(Reopen, .13, {
-        BackgroundColor3 =
-            Color3.fromRGB(37, 44, 59)
+reopen.MouseEnter:Connect(function()
+    Tween(reopen, .13, {
+        BackgroundColor3 = Color3.fromRGB(37,44,59)
     }):Play()
 
-    Tween(ReopenStroke, .13, {
+    Tween(reopenStroke, .13, {
         Transparency = 0.05
     }):Play()
-
 end)
 
-Reopen.MouseLeave:Connect(function()
-
-    Tween(Reopen, .13, {
-        BackgroundColor3 =
-            Color3.fromRGB(24, 28, 38)
+reopen.MouseLeave:Connect(function()
+    Tween(reopen, .13, {
+        BackgroundColor3 = Color3.fromRGB(24,28,38)
     }):Play()
 
-    Tween(ReopenStroke, .13, {
+    Tween(reopenStroke, .13, {
         Transparency = 0.45
     }):Play()
-
 end)
 
 --==================================================
 -- MINIMIZE
 --==================================================
 
-Close.Activated:Connect(function()
+hideBtn.Activated:Connect(function()
+    click(hideBtn)
 
-    ClickSound(Close)
-
-    Tween(Main, .18, {
+    Tween(frame, .18, {
         Size = UDim2.new(
-            Main.Size.X.Scale,
-            Main.Size.X.Offset,
+            frame.Size.X.Scale,
+            frame.Size.X.Offset,
             0,
             0
         )
@@ -1070,131 +1321,47 @@ Close.Activated:Connect(function()
 
     task.wait(.18)
 
-    Main.Visible = false
-    Reopen.Visible = true
-
+    frame.Visible = false
+    reopen.Visible = true
 end)
 
 --==================================================
 -- REOPEN
 --==================================================
 
-Reopen.Activated:Connect(function()
+reopen.Activated:Connect(function()
+    click(reopen)
 
-    ClickSound(Reopen)
+    reopen.Visible = false
+    frame.Visible = true
 
-    Reopen.Visible = false
-    Main.Visible = true
+    frame.Size = UDim2.new(0.78, 0, 0, 0)
 
-    Main.Size =
-        UDim2.new(
-            Main.Size.X.Scale,
-            Main.Size.X.Offset,
-            0,
-            0
-        )
-
-    Tween(Main, .24, {
-        Size =
-            UDim2.new(
-                0.78,
-                0,
-                0.72,
-                0
-            )
+    Tween(frame, .24, {
+        Size = UDim2.new(0.78, 0, 0.68, 0)
     }):Play()
-
 end)
 
 --==================================================
 -- DRAG SYSTEM
 --==================================================
 
-local Dragging = false
-local DragStart
-local StartPosition
+local dragging = false
+local dragStart
+local startPos
 
-Header.InputBegan:Connect(function(input)
-
-    if input.UserInputType ==
-        Enum.UserInputType.MouseButton1
-        or input.UserInputType ==
-        Enum.UserInputType.Touch then
-
-        Dragging = true
-
-        DragStart =
-            input.Position
-
-        StartPosition =
-            Main.Position
-
-    end
-
-end)
-
-UIS.InputChanged:Connect(function(input)
-
-    if not Dragging then
-        return
-    end
-
-    if input.UserInputType ~=
-        Enum.UserInputType.MouseMovement
-        and input.UserInputType ~=
-        Enum.UserInputType.Touch then
-
-        return
-
-    end
-
-    local Delta =
-        input.Position - DragStart
-
-    Main.Position =
-        UDim2.new(
-            StartPosition.X.Scale,
-            StartPosition.X.Offset + Delta.X,
-
-            StartPosition.Y.Scale,
-            StartPosition.Y.Offset + Delta.Y
-        )
-
-end)
-
-UIS.InputEnded:Connect(function(input)
-
-    if input.UserInputType ==
-        Enum.UserInputType.MouseButton1
-        or input.UserInputType ==
-        Enum.UserInputType.Touch then
-
-        Dragging = false
-
-    end
-
-end)
---==================================================
--- REOPEN BUTTON DRAG
---==================================================
-
-local ReopenDragging = false
-local ReopenDragStart
-local ReopenStartPosition
-
-Reopen.InputBegan:Connect(function(input)
+titleBar.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1
         or input.UserInputType == Enum.UserInputType.Touch then
 
-        ReopenDragging = true
-        ReopenDragStart = input.Position
-        ReopenStartPosition = Reopen.Position
+        dragging = true
+        dragStart = input.Position
+        startPos = frame.Position
     end
 end)
 
 UIS.InputChanged:Connect(function(input)
-
-    if not ReopenDragging then
+    if not dragging then
         return
     end
 
@@ -1203,22 +1370,67 @@ UIS.InputChanged:Connect(function(input)
         return
     end
 
-    local Delta = input.Position - ReopenDragStart
+    local delta = input.Position - dragStart
 
-    Reopen.Position = UDim2.new(
-        ReopenStartPosition.X.Scale,
-        ReopenStartPosition.X.Offset + Delta.X,
-        ReopenStartPosition.Y.Scale,
-        ReopenStartPosition.Y.Offset + Delta.Y
+    frame.Position = UDim2.new(
+        startPos.X.Scale,
+        startPos.X.Offset + delta.X,
+        startPos.Y.Scale,
+        startPos.Y.Offset + delta.Y
     )
 end)
 
 UIS.InputEnded:Connect(function(input)
-
     if input.UserInputType == Enum.UserInputType.MouseButton1
         or input.UserInputType == Enum.UserInputType.Touch then
 
-        ReopenDragging = false
+        dragging = false
+    end
+end)
+
+--==================================================
+-- REOPEN BUTTON DRAG
+--==================================================
+
+local reopenDragging = false
+local reopenDragStart
+local reopenStartPosition
+
+reopen.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+
+        reopenDragging = true
+        reopenDragStart = input.Position
+        reopenStartPosition = reopen.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if not reopenDragging then
+        return
+    end
+
+    if input.UserInputType ~= Enum.UserInputType.MouseMovement
+        and input.UserInputType ~= Enum.UserInputType.Touch then
+        return
+    end
+
+    local delta = input.Position - reopenDragStart
+
+    reopen.Position = UDim2.new(
+        reopenStartPosition.X.Scale,
+        reopenStartPosition.X.Offset + delta.X,
+        reopenStartPosition.Y.Scale,
+        reopenStartPosition.Y.Offset + delta.Y
+    )
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+
+        reopenDragging = false
     end
 end)
 
@@ -1226,30 +1438,24 @@ end)
 -- OPEN ANIMATION
 --==================================================
 
-Main.Size =
-    UDim2.new(
-        0.78,
-        0,
-        0,
-        0
-    )
+frame.Size = UDim2.new(0.78, 0, 0, 0)
 
-Tween(Main, .3, {
-    Size =
-        UDim2.new(
-            0.78,
-            0,
-            0.72,
-            0
-        )
+Tween(frame, .3, {
+    Size = UDim2.new(0.78, 0, 0.68, 0)
 }):Play()
+
+--==================================================
+-- START WITH NO KEY
+--==================================================
+
+activateNoKey()
 
 --==================================================
 -- FINAL
 --==================================================
 
 print(
-    "[YUNGAKO HUB] UI v2 loaded - " ..
-    tostring(#Games) ..
-    " games"
+    "[Blade Ball Hub] UI loaded - " ..
+    tostring(#NoKeyScripts) ..
+    " No Key scripts"
 )
