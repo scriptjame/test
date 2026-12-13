@@ -50,8 +50,8 @@ pcall(function()
 end)
 
 --==================================================
--- WELCOME SCREEN
--- Runs after the main script and before the script menu.
+-- PREMIUM WELCOME EXPERIENCE
+-- Main loader runs first. The hub opens only after Get Started.
 --==================================================
 
 local welcomeGui = Instance.new("ScreenGui")
@@ -63,174 +63,284 @@ welcomeGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 welcomeGui.Parent = playerGui
 
 local welcomeOverlay = Instance.new("Frame")
+welcomeOverlay.Name = "Overlay"
 welcomeOverlay.Size = UDim2.fromScale(1, 1)
-welcomeOverlay.BackgroundColor3 = Color3.fromRGB(4, 7, 13)
+welcomeOverlay.BackgroundColor3 = Color3.fromRGB(3, 5, 10)
 welcomeOverlay.BackgroundTransparency = 1
 welcomeOverlay.BorderSizePixel = 0
 welcomeOverlay.Parent = welcomeGui
 
-local welcomePanel = Instance.new("Frame")
-welcomePanel.Name = "WelcomePanel"
-welcomePanel.AnchorPoint = Vector2.new(0.5, 0.5)
-welcomePanel.Position = UDim2.fromScale(0.5, 0.5)
-welcomePanel.Size = UDim2.new(0, 410, 0, 205)
-welcomePanel.BackgroundColor3 = Color3.fromRGB(24, 29, 40)
-welcomePanel.BackgroundTransparency = 1
-welcomePanel.BorderSizePixel = 0
-welcomePanel.ClipsDescendants = true
-welcomePanel.Parent = welcomeOverlay
+local welcomeBackdrop = Instance.new("Frame")
+welcomeBackdrop.Name = "Backdrop"
+welcomeBackdrop.AnchorPoint = Vector2.new(0.5, 0.5)
+welcomeBackdrop.Position = UDim2.fromScale(0.5, 0.5)
+welcomeBackdrop.Size = UDim2.new(0, 560, 0, 330)
+welcomeBackdrop.BackgroundColor3 = Color3.fromRGB(10, 15, 25)
+welcomeBackdrop.BorderSizePixel = 0
+welcomeBackdrop.Parent = welcomeOverlay
 
-local welcomeCorner = Instance.new("UICorner")
-welcomeCorner.CornerRadius = UDim.new(0, 20)
-welcomeCorner.Parent = welcomePanel
+local backdropCorner = Instance.new("UICorner")
+backdropCorner.CornerRadius = UDim.new(0, 22)
+backdropCorner.Parent = welcomeBackdrop
 
-local welcomeStroke = Instance.new("UIStroke")
-welcomeStroke.Color = Color3.fromRGB(110, 165, 255)
-welcomeStroke.Transparency = 0.55
-welcomeStroke.Thickness = 1
-welcomeStroke.Parent = welcomePanel
+local backdropStroke = Instance.new("UIStroke")
+backdropStroke.Color = Color3.fromRGB(65, 118, 210)
+backdropStroke.Transparency = 0.48
+backdropStroke.Thickness = 1
+backdropStroke.Parent = welcomeBackdrop
 
-local welcomeGradient = Instance.new("UIGradient")
-welcomeGradient.Rotation = 35
-welcomeGradient.Color = ColorSequence.new({
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(39, 49, 67)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(17, 21, 31))
+local backdropGradient = Instance.new("UIGradient")
+backdropGradient.Rotation = 28
+backdropGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(22, 34, 56)),
+    ColorSequenceKeypoint.new(0.52, Color3.fromRGB(12, 19, 32)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(8, 11, 19))
 })
-welcomeGradient.Parent = welcomePanel
+backdropGradient.Parent = welcomeBackdrop
 
-local welcomeAccent = Instance.new("Frame")
-welcomeAccent.Size = UDim2.new(0.3, 0, 0, 3)
-welcomeAccent.Position = UDim2.new(0.35, 0, 0, 0)
-welcomeAccent.BackgroundColor3 = Color3.fromRGB(110, 165, 255)
-welcomeAccent.BorderSizePixel = 0
-welcomeAccent.Parent = welcomePanel
+local topGlow = Instance.new("Frame")
+topGlow.Name = "TopAccent"
+topGlow.Size = UDim2.new(0.42, 0, 0, 3)
+topGlow.Position = UDim2.new(0.29, 0, 0, 0)
+topGlow.BackgroundColor3 = Color3.fromRGB(92, 164, 255)
+topGlow.BorderSizePixel = 0
+topGlow.Parent = welcomeBackdrop
+
+local glowCorner = Instance.new("UICorner")
+glowCorner.CornerRadius = UDim.new(1, 0)
+glowCorner.Parent = topGlow
+
+local eyebrow = Instance.new("TextLabel")
+eyebrow.BackgroundTransparency = 1
+eyebrow.Position = UDim2.new(0, 34, 0, 28)
+eyebrow.Size = UDim2.new(1, -68, 0, 18)
+eyebrow.Font = Enum.Font.GothamBold
+eyebrow.Text = "B L A D E   B A L L     /     SCRIPT HUB"
+eyebrow.TextSize = 9
+eyebrow.TextColor3 = Color3.fromRGB(105, 169, 255)
+eyebrow.TextXAlignment = Enum.TextXAlignment.Center
+eyebrow.Parent = welcomeBackdrop
 
 local welcomeTitle = Instance.new("TextLabel")
 welcomeTitle.BackgroundTransparency = 1
-welcomeTitle.Position = UDim2.new(0, 20, 0, 42)
-welcomeTitle.Size = UDim2.new(1, -40, 0, 34)
-welcomeTitle.Font = Enum.Font.GothamBold
+welcomeTitle.Position = UDim2.new(0, 28, 0, 66)
+welcomeTitle.Size = UDim2.new(1, -56, 0, 42)
+welcomeTitle.Font = Enum.Font.GothamBlack
 welcomeTitle.Text = "Welcome Script Hub Keyless"
-welcomeTitle.TextSize = 20
-welcomeTitle.TextColor3 = Color3.fromRGB(245, 247, 252)
+welcomeTitle.TextSize = 23
+welcomeTitle.TextColor3 = Color3.fromRGB(245, 248, 255)
 welcomeTitle.TextXAlignment = Enum.TextXAlignment.Center
-welcomeTitle.Parent = welcomePanel
+welcomeTitle.Parent = welcomeBackdrop
 
 local welcomeSubtitle = Instance.new("TextLabel")
 welcomeSubtitle.BackgroundTransparency = 1
-welcomeSubtitle.Position = UDim2.new(0, 20, 0, 82)
-welcomeSubtitle.Size = UDim2.new(1, -40, 0, 20)
+welcomeSubtitle.Position = UDim2.new(0, 46, 0, 113)
+welcomeSubtitle.Size = UDim2.new(1, -92, 0, 34)
 welcomeSubtitle.Font = Enum.Font.Gotham
-welcomeSubtitle.Text = "Preparing your script hub..."
+welcomeSubtitle.Text = "A cleaner way to access your Blade Ball script collection."
 welcomeSubtitle.TextSize = 11
-welcomeSubtitle.TextColor3 = Color3.fromRGB(165, 176, 195)
+welcomeSubtitle.TextWrapped = true
+welcomeSubtitle.TextColor3 = Color3.fromRGB(155, 171, 195)
 welcomeSubtitle.TextXAlignment = Enum.TextXAlignment.Center
-welcomeSubtitle.Parent = welcomePanel
+welcomeSubtitle.Parent = welcomeBackdrop
 
-local welcomeBarBG = Instance.new("Frame")
-welcomeBarBG.Position = UDim2.new(0, 28, 0, 132)
-welcomeBarBG.Size = UDim2.new(1, -56, 0, 6)
-welcomeBarBG.BackgroundColor3 = Color3.fromRGB(65, 73, 89)
-welcomeBarBG.BackgroundTransparency = 0.25
-welcomeBarBG.BorderSizePixel = 0
-welcomeBarBG.ClipsDescendants = true
-welcomeBarBG.Parent = welcomePanel
+local divider = Instance.new("Frame")
+divider.Position = UDim2.new(0, 38, 0, 166)
+divider.Size = UDim2.new(1, -76, 0, 1)
+divider.BackgroundColor3 = Color3.fromRGB(55, 72, 99)
+divider.BackgroundTransparency = 0.35
+divider.BorderSizePixel = 0
+divider.Parent = welcomeBackdrop
 
-local welcomeBarCorner = Instance.new("UICorner")
-welcomeBarCorner.CornerRadius = UDim.new(1, 0)
-welcomeBarCorner.Parent = welcomeBarBG
+local progressCaption = Instance.new("TextLabel")
+progressCaption.BackgroundTransparency = 1
+progressCaption.Position = UDim2.new(0, 40, 0, 185)
+progressCaption.Size = UDim2.new(0.6, 0, 0, 17)
+progressCaption.Font = Enum.Font.GothamBold
+progressCaption.Text = "INITIALIZING HUB EXPERIENCE"
+progressCaption.TextSize = 8
+progressCaption.TextColor3 = Color3.fromRGB(128, 157, 198)
+progressCaption.TextXAlignment = Enum.TextXAlignment.Left
+progressCaption.Parent = welcomeBackdrop
 
-local welcomeBar = Instance.new("Frame")
-welcomeBar.Size = UDim2.new(0, 0, 1, 0)
-welcomeBar.BackgroundColor3 = Color3.fromRGB(110, 165, 255)
-welcomeBar.BorderSizePixel = 0
-welcomeBar.Parent = welcomeBarBG
+local progressPercent = Instance.new("TextLabel")
+progressPercent.BackgroundTransparency = 1
+progressPercent.Position = UDim2.new(0.6, -40, 0, 185)
+progressPercent.Size = UDim2.new(0, 40, 0, 17)
+progressPercent.Font = Enum.Font.GothamBold
+progressPercent.Text = "0%"
+progressPercent.TextSize = 9
+progressPercent.TextColor3 = Color3.fromRGB(220, 232, 250)
+progressPercent.TextXAlignment = Enum.TextXAlignment.Right
+progressPercent.Parent = welcomeBackdrop
 
-local welcomeBarFillCorner = Instance.new("UICorner")
-welcomeBarFillCorner.CornerRadius = UDim.new(1, 0)
-welcomeBarFillCorner.Parent = welcomeBar
+local progressBG = Instance.new("Frame")
+progressBG.Position = UDim2.new(0, 40, 0, 210)
+progressBG.Size = UDim2.new(1, -80, 0, 5)
+progressBG.BackgroundColor3 = Color3.fromRGB(42, 54, 73)
+progressBG.BorderSizePixel = 0
+progressBG.ClipsDescendants = true
+progressBG.Parent = welcomeBackdrop
 
-local welcomePercent = Instance.new("TextLabel")
-welcomePercent.BackgroundTransparency = 1
-welcomePercent.Position = UDim2.new(0, 28, 0, 147)
-welcomePercent.Size = UDim2.new(0.5, 0, 0, 18)
-welcomePercent.Font = Enum.Font.GothamBold
-welcomePercent.Text = "0%"
-welcomePercent.TextSize = 10
-welcomePercent.TextColor3 = Color3.fromRGB(235, 240, 248)
-welcomePercent.TextXAlignment = Enum.TextXAlignment.Left
-welcomePercent.Parent = welcomePanel
+local progressBGCorner = Instance.new("UICorner")
+progressBGCorner.CornerRadius = UDim.new(1, 0)
+progressBGCorner.Parent = progressBG
 
-local welcomeStatus = Instance.new("TextLabel")
-welcomeStatus.BackgroundTransparency = 1
-welcomeStatus.Position = UDim2.new(0.5, 0, 0, 147)
-welcomeStatus.Size = UDim2.new(0.5, -28, 0, 18)
-welcomeStatus.Font = Enum.Font.GothamMedium
-welcomeStatus.Text = "INITIALIZING"
-welcomeStatus.TextSize = 8
-welcomeStatus.TextColor3 = Color3.fromRGB(110, 165, 255)
-welcomeStatus.TextXAlignment = Enum.TextXAlignment.Right
-welcomeStatus.Parent = welcomePanel
+local progressFill = Instance.new("Frame")
+progressFill.Size = UDim2.new(0, 0, 1, 0)
+progressFill.BackgroundColor3 = Color3.fromRGB(93, 160, 255)
+progressFill.BorderSizePixel = 0
+progressFill.Parent = progressBG
 
-TweenService:Create(welcomeOverlay, TweenInfo.new(0.3), {
-    BackgroundTransparency = 0.28
+local progressFillCorner = Instance.new("UICorner")
+progressFillCorner.CornerRadius = UDim.new(1, 0)
+progressFillCorner.Parent = progressFill
+
+local statusText = Instance.new("TextLabel")
+statusText.BackgroundTransparency = 1
+statusText.Position = UDim2.new(0, 40, 0, 229)
+statusText.Size = UDim2.new(1, -80, 0, 20)
+statusText.Font = Enum.Font.Gotham
+statusText.Text = "Preparing the welcome experience..."
+statusText.TextSize = 10
+statusText.TextColor3 = Color3.fromRGB(145, 162, 187)
+statusText.TextXAlignment = Enum.TextXAlignment.Left
+statusText.Parent = welcomeBackdrop
+
+local readyMark = Instance.new("TextLabel")
+readyMark.BackgroundTransparency = 1
+readyMark.AnchorPoint = Vector2.new(0.5, 0)
+readyMark.Position = UDim2.new(0.5, 0, 0, 258)
+readyMark.Size = UDim2.new(1, -70, 0, 18)
+readyMark.Font = Enum.Font.GothamBold
+readyMark.Text = "●  PLEASE WAIT"
+readyMark.TextSize = 9
+readyMark.TextColor3 = Color3.fromRGB(105, 169, 255)
+readyMark.TextXAlignment = Enum.TextXAlignment.Center
+readyMark.Parent = welcomeBackdrop
+
+local getStarted = Instance.new("TextButton")
+getStarted.Name = "GetStarted"
+getStarted.AnchorPoint = Vector2.new(0.5, 0)
+getStarted.Position = UDim2.new(0.5, 0, 0, 282)
+getStarted.Size = UDim2.new(0, 190, 0, 0)
+getStarted.BackgroundColor3 = Color3.fromRGB(76, 137, 235)
+getStarted.BorderSizePixel = 0
+getStarted.AutoButtonColor = false
+getStarted.Text = "GET STARTED   →"
+getStarted.TextColor3 = Color3.fromRGB(255, 255, 255)
+getStarted.TextSize = 10
+getStarted.Font = Enum.Font.GothamBold
+getStarted.TextTransparency = 1
+getStarted.Parent = welcomeBackdrop
+
+local getStartedCorner = Instance.new("UICorner")
+getStartedCorner.CornerRadius = UDim.new(0, 9)
+getStartedCorner.Parent = getStarted
+
+local buttonStroke = Instance.new("UIStroke")
+buttonStroke.Color = Color3.fromRGB(160, 202, 255)
+buttonStroke.Transparency = 0.65
+buttonStroke.Thickness = 1
+buttonStroke.Parent = getStarted
+
+getStarted.MouseEnter:Connect(function()
+    TweenService:Create(getStarted, TweenInfo.new(0.18), {
+        BackgroundColor3 = Color3.fromRGB(98, 157, 250)
+    }):Play()
+end)
+
+getStarted.MouseLeave:Connect(function()
+    TweenService:Create(getStarted, TweenInfo.new(0.18), {
+        BackgroundColor3 = Color3.fromRGB(76, 137, 235)
+    }):Play()
+end)
+
+TweenService:Create(welcomeOverlay, TweenInfo.new(0.75, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+    BackgroundTransparency = 0.12
 }):Play()
 
-TweenService:Create(welcomePanel, TweenInfo.new(0.35), {
-    BackgroundTransparency = 0.08
+welcomeBackdrop.Size = UDim2.new(0, 520, 0, 300)
+TweenService:Create(welcomeBackdrop, TweenInfo.new(0.9, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+    Size = UDim2.new(0, 560, 0, 330)
 }):Play()
 
-local welcomeDuration = 12
+-- This is an intentional intro sequence, not a real download or security scan.
+-- The longer pacing gives the welcome screen time to breathe.
+local welcomeDuration = 22
 local welcomeStarted = os.clock()
-local welcomeMessages = {
-    "Initializing interface",
-    "Preparing script library",
-    "Checking menu components",
-    "Almost ready"
+local welcomeStages = {
+    {At = 0.00, Text = "Setting up the hub presentation..."},
+    {At = 0.24, Text = "Preparing the script library layout..."},
+    {At = 0.50, Text = "Bringing the interface components together..."},
+    {At = 0.76, Text = "Finishing the welcome sequence..."}
 }
-local welcomeLastMessage = 0
+local stageIndex = 1
 
 while true do
     local elapsed = os.clock() - welcomeStarted
     local progress = math.clamp(elapsed / welcomeDuration, 0, 1)
-    local percent = math.floor(progress * 100)
 
-    welcomeBar.Size = UDim2.new(progress, 0, 1, 0)
-    welcomePercent.Text = tostring(percent) .. "%"
+    progressFill.Size = UDim2.new(progress, 0, 1, 0)
+    progressPercent.Text = tostring(math.floor(progress * 100)) .. "%"
 
-    local messageIndex = math.min(
-        #welcomeMessages,
-        math.floor(progress * #welcomeMessages) + 1
-    )
+    local nextStage = 1
+    for i, stage in ipairs(welcomeStages) do
+        if progress >= stage.At then
+            nextStage = i
+        end
+    end
 
-    if messageIndex ~= welcomeLastMessage then
-        welcomeLastMessage = messageIndex
-        welcomeSubtitle.Text = welcomeMessages[messageIndex]
+    if nextStage ~= stageIndex then
+        stageIndex = nextStage
+        statusText.Text = welcomeStages[stageIndex].Text
     end
 
     if progress >= 1 then
         break
     end
 
-    task.wait(0.05)
+    task.wait(0.08)
 end
 
-welcomePercent.Text = "100%"
-welcomeStatus.Text = "READY"
-welcomeSubtitle.Text = "Welcome! Your script hub is ready."
+progressFill.Size = UDim2.new(1, 0, 1, 0)
+progressPercent.Text = "100%"
+progressCaption.Text = "WELCOME SEQUENCE COMPLETE"
+statusText.Text = "Everything is ready. Enter the hub when you are ready."
+readyMark.Text = "✓  READY TO LAUNCH"
+readyMark.TextColor3 = Color3.fromRGB(105, 220, 170)
 
-task.wait(0.45)
-
-TweenService:Create(welcomePanel, TweenInfo.new(0.22), {
-    BackgroundTransparency = 1
+TweenService:Create(getStarted, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+    Size = UDim2.new(0, 190, 0, 38)
+}):Play()
+TweenService:Create(getStarted, TweenInfo.new(0.35), {
+    TextTransparency = 0
 }):Play()
 
-TweenService:Create(welcomeOverlay, TweenInfo.new(0.22), {
-    BackgroundTransparency = 1
-}):Play()
+local started = false
+getStarted.Activated:Connect(function()
+    if started then
+        return
+    end
+    started = true
+    getStarted.Text = "LAUNCHING..."
+    readyMark.Text = "✓  OPENING SCRIPT HUB"
 
-task.wait(0.25)
-welcomeGui:Destroy()
+    TweenService:Create(welcomeBackdrop, TweenInfo.new(0.55, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
+        Size = UDim2.new(0, 520, 0, 300),
+        BackgroundTransparency = 1
+    }):Play()
+    TweenService:Create(welcomeOverlay, TweenInfo.new(0.65), {
+        BackgroundTransparency = 1
+    }):Play()
+
+    task.wait(0.7)
+    welcomeGui:Destroy()
+end)
+
+while not started do
+    task.wait(0.1)
+end
 
 --==================================================
 -- COLORS
@@ -1621,10 +1731,12 @@ end)
 -- OPEN ANIMATION
 --==================================================
 
-frame.Size = UDim2.new(0.78, 0, 0, 0)
+frame.Size = UDim2.new(0.72, 0, 0, 0)
+frame.Position = UDim2.new(0.5, 0, 0.54, 0)
 
-Tween(frame, .3, {
-    Size = UDim2.new(0.78, 0, 0.68, 0)
+Tween(frame, 0.95, {
+    Size = UDim2.new(0.78, 0, 0.68, 0),
+    Position = UDim2.fromScale(0.5, 0.5)
 }):Play()
 
 --==================================================
